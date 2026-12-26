@@ -1,0 +1,666 @@
+[
+  {
+    "feature_name": "cnt_children",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_income_total",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_credit",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_annuity",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_goods_price",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "region_population_relative",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "days_employed_clean",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "days_employed_anomaly_flag",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "employed_years",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "years",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "days_registration",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "days_id_publish",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "own_car_age",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "years",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "region_rating_client",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "region_rating_client_w_city",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_1",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_2",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_3",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_mean",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_min",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "ext_source_count",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "obs_30_cnt_social_circle",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "def_30_cnt_social_circle",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "days_last_phone_change",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_req_credit_bureau_mon",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_req_credit_bureau_qrt",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "amt_req_credit_bureau_year",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "credit_to_income_ratio",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "annuity_to_income_ratio",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "credit_to_annuity_ratio",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "credit_to_goods_ratio",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_bureau_history",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_loan_count",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_days_credit_max",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_days_credit_min",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_days_credit_mean",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_overdue_loan_count",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_max_day_overdue",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "numeric",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_credit_sum_total",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "currency",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_debt_sum_total",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "currency",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_debt_to_credit_ratio",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_overdue_to_credit_ratio",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bureau_prolong_sum",
+    "source_table": "bureau.csv",
+    "cutoff_rule": "DAYS_CREDIT < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_bureau_balance_history",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_bureau_count",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_valid_month_sum",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_overdue_month_sum",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_cx_month_sum",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_overdue_month_ratio",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "bb_ever_overdue_bureau_ratio",
+    "source_table": "bureau_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 via unique SK_ID_BUREAU->SK_ID_CURR",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_prev_app_history",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_app_count",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_refused_count",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_refused_ratio",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_approved_ratio",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_amt_application_mean",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_credit_to_app_ratio",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "prev_days_decision_max",
+    "source_table": "previous_application.csv",
+    "cutoff_rule": "DAYS_DECISION < 0",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_pos_history",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "pos_contract_count",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "pos_max_dpd",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "pos_max_dpd_def",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "pos_dpd_contract_ratio",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "pos_months_count",
+    "source_table": "POS_CASH_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (contract -> applicant)",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_cc_history",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "cc_month_count",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "cc_utilization_ratio",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "cc_max_dpd",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "days",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "cc_dpd_month_ratio",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "cc_drawings_mean",
+    "source_table": "credit_card_balance.csv",
+    "cutoff_rule": "MONTHS_BALANCE < 0 (limit>0 & balance not null for util)",
+    "unit": "currency",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "has_inst_history",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "flag",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_due_count",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_underpaid_count",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "count",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_underpaid_ratio",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_paid_to_due_ratio",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_late_ratio",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "ratio",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_due_amt_sum",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "currency",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "inst_paid_amt_sum",
+    "source_table": "installments_payments.csv",
+    "cutoff_rule": "DAYS_INSTALMENT < 0; paid only if DAYS_ENTRY_PAYMENT < 0",
+    "unit": "currency",
+    "missing_semantics": "0_when_no_history",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "name_contract_type",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "flag_own_car",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "flag_own_realty",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "name_income_type",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "name_education_type",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  },
+  {
+    "feature_name": "name_housing_type",
+    "source_table": "application_train.csv",
+    "cutoff_rule": "At application (t=0); DAYS_EMPLOYED=365243 -> NULL + flag",
+    "unit": "category",
+    "missing_semantics": "null_preserved",
+    "sql_version": "sql_v1.0.0"
+  }
+]

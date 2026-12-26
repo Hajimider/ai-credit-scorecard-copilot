@@ -1,0 +1,118 @@
+{
+  "income_quartile": [
+    {
+      "group": "Q1",
+      "n": 10347,
+      "bad_rate": 0.081763,
+      "approval_rate": 0.698173,
+      "ks": 0.399049,
+      "roc_auc": 0.767764,
+      "score_psi": 0.018146,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "Q2",
+      "n": 12700,
+      "bad_rate": 0.086142,
+      "approval_rate": 0.70685,
+      "ks": 0.371721,
+      "roc_auc": 0.752851,
+      "score_psi": 0.010682,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "Q3",
+      "n": 9877,
+      "bad_rate": 0.08292,
+      "approval_rate": 0.737268,
+      "ks": 0.374324,
+      "roc_auc": 0.753481,
+      "score_psi": 0.000461,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "Q4",
+      "n": 13203,
+      "bad_rate": 0.06756,
+      "approval_rate": 0.792396,
+      "ks": 0.37293,
+      "roc_auc": 0.74992,
+      "score_psi": 0.036687,
+      "psi_status": "ok",
+      "reason": null
+    }
+  ],
+  "age_band_audit_only": [
+    {
+      "group": "30-44",
+      "n": 18727,
+      "bad_rate": 0.090458,
+      "approval_rate": 0.717093,
+      "ks": 0.374612,
+      "roc_auc": 0.757289,
+      "score_psi": 0.004269,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "45-59",
+      "n": 15530,
+      "bad_rate": 0.062331,
+      "approval_rate": 0.811333,
+      "ks": 0.385977,
+      "roc_auc": 0.750589,
+      "score_psi": 0.049881,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "<30",
+      "n": 6756,
+      "bad_rate": 0.109976,
+      "approval_rate": 0.509473,
+      "ks": 0.343537,
+      "roc_auc": 0.732357,
+      "score_psi": 0.38279,
+      "psi_status": "review_required",
+      "reason": null
+    },
+    {
+      "group": ">=60",
+      "n": 5114,
+      "bad_rate": 0.048103,
+      "approval_rate": 0.874853,
+      "ks": 0.336737,
+      "roc_auc": 0.719638,
+      "score_psi": 0.204894,
+      "psi_status": "warning",
+      "reason": null
+    }
+  ],
+  "contract_type": [
+    {
+      "group": "Cash loans",
+      "n": 41608,
+      "bad_rate": 0.082172,
+      "approval_rate": 0.729908,
+      "ks": 0.378657,
+      "roc_auc": 0.755527,
+      "score_psi": 0.000427,
+      "psi_status": "ok",
+      "reason": null
+    },
+    {
+      "group": "Revolving loans",
+      "n": 4519,
+      "bad_rate": 0.051339,
+      "approval_rate": 0.791104,
+      "ks": 0.403553,
+      "roc_auc": 0.759022,
+      "score_psi": 0.033039,
+      "psi_status": "ok",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "executed": true,
+  "mode": "full",
+  "n_requests": 1000,
+  "concurrency": 10,
+  "warmup": 30,
+  "p50_ms": 69.353,
+  "p95_ms": 83.457,
+  "p99_ms": 109.239,
+  "mean_ms": 70.061,
+  "throughput_rps": 140.09,
+  "error_rate": 0.0,
+  "p95_target_ms": 100.0,
+  "p95_passed": true,
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.10.22"
+  }
+}

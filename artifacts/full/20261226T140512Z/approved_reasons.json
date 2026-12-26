@@ -1,0 +1,194 @@
+{
+  "RC01_AMTCREDIT": {
+    "code": "RC01_AMTCREDIT",
+    "feature": "amt_credit",
+    "label_zh": "拟申请授信总额相对风险承受区间偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC02_REGIONPOPULA": {
+    "code": "RC02_REGIONPOPULA",
+    "feature": "region_population_relative",
+    "label_zh": "所在区域经济活跃度指标偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC03_DAYSEMPLOYED": {
+    "code": "RC03_DAYSEMPLOYED",
+    "feature": "days_employed_anomaly_flag",
+    "label_zh": "就业时长记录存在特殊标识或待核实项",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC04_EMPLOYEDYEAR": {
+    "code": "RC04_EMPLOYEDYEAR",
+    "feature": "employed_years",
+    "label_zh": "当前工作年限较短或稳定性信息不足",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC05_DAYSREGISTRA": {
+    "code": "RC05_DAYSREGISTRA",
+    "feature": "days_registration",
+    "label_zh": "历史登记时长较短",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC06_DAYSIDPUBLIS": {
+    "code": "RC06_DAYSIDPUBLIS",
+    "feature": "days_id_publish",
+    "label_zh": "证件更新或历史存续时长较短",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC07_OWNCARAGE": {
+    "code": "RC07_OWNCARAGE",
+    "feature": "own_car_age",
+    "label_zh": "自有车辆使用年限或资产折旧指标偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC08_REGIONRATING": {
+    "code": "RC08_REGIONRATING",
+    "feature": "region_rating_client_w_city",
+    "label_zh": "所在城市区域综合信用评级偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC09_EXTSOURCE1": {
+    "code": "RC09_EXTSOURCE1",
+    "feature": "ext_source_1",
+    "label_zh": "外部综合信用评分因子（来源1）偏低或缺失",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC10_EXTSOURCE2": {
+    "code": "RC10_EXTSOURCE2",
+    "feature": "ext_source_2",
+    "label_zh": "外部综合信用评分因子（来源2）偏低或缺失",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC11_EXTSOURCE3": {
+    "code": "RC11_EXTSOURCE3",
+    "feature": "ext_source_3",
+    "label_zh": "外部综合信用评分因子（来源3）偏低或缺失",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC12_EXTSOURCEMIN": {
+    "code": "RC12_EXTSOURCEMIN",
+    "feature": "ext_source_min",
+    "label_zh": "外部信用评估最低分项偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC13_DAYSLASTPHON": {
+    "code": "RC13_DAYSLASTPHON",
+    "feature": "days_last_phone_change",
+    "label_zh": "近期联系方式变更较频繁",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC14_CREDITTOANNU": {
+    "code": "RC14_CREDITTOANNU",
+    "feature": "credit_to_annuity_ratio",
+    "label_zh": "授信金额与分期月供比例结构偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC15_CREDITTOGOOD": {
+    "code": "RC15_CREDITTOGOOD",
+    "feature": "credit_to_goods_ratio",
+    "label_zh": "融资金额与商品价值比偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC16_BUREAUDAYSCR": {
+    "code": "RC16_BUREAUDAYSCR",
+    "feature": "bureau_days_credit_max",
+    "label_zh": "近期新增外部征信借款间隔过短",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC17_BUREAUDAYSCR": {
+    "code": "RC17_BUREAUDAYSCR",
+    "feature": "bureau_days_credit_min",
+    "label_zh": "征信信用历史长度较短",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC18_BUREAUCREDIT": {
+    "code": "RC18_BUREAUCREDIT",
+    "feature": "bureau_credit_sum_total",
+    "label_zh": "外部征信历史授信总额结构偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC19_BUREAUDEBTTO": {
+    "code": "RC19_BUREAUDEBTTO",
+    "feature": "bureau_debt_to_credit_ratio",
+    "label_zh": "外部征信负债授信使用率偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC20_PREVREFUSEDC": {
+    "code": "RC20_PREVREFUSEDC",
+    "feature": "prev_refused_count",
+    "label_zh": "历史信贷申请被拒次数偏多",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC21_PREVREFUSED": {
+    "code": "RC21_PREVREFUSED",
+    "feature": "prev_refused_ratio",
+    "label_zh": "历史信贷申请拒绝比例偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC22_PREVAPPROVED": {
+    "code": "RC22_PREVAPPROVED",
+    "feature": "prev_approved_ratio",
+    "label_zh": "历史信贷申请获批比例偏低",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC23_PREVCREDITTO": {
+    "code": "RC23_PREVCREDITTO",
+    "feature": "prev_credit_to_app_ratio",
+    "label_zh": "历史实际授信与申请金额比例偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC24_POSCONTRACTC": {
+    "code": "RC24_POSCONTRACTC",
+    "feature": "pos_contract_count",
+    "label_zh": "历史消费分期合同结构偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC25_POSMAXDPDDEF": {
+    "code": "RC25_POSMAXDPDDEF",
+    "feature": "pos_max_dpd_def",
+    "label_zh": "历史消费分期容差后最高逾期天数偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC26_POSDPDCONTRA": {
+    "code": "RC26_POSDPDCONTRA",
+    "feature": "pos_dpd_contract_ratio",
+    "label_zh": "历史消费分期曾逾期合同占比偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC27_POSMONTHSCOU": {
+    "code": "RC27_POSMONTHSCOU",
+    "feature": "pos_months_count",
+    "label_zh": "历史消费分期履约观察月数偏少",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC28_CCUTILIZATIO": {
+    "code": "RC28_CCUTILIZATIO",
+    "feature": "cc_utilization_ratio",
+    "label_zh": "信用卡额度使用率偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC29_CCDRAWINGSME": {
+    "code": "RC29_CCDRAWINGSME",
+    "feature": "cc_drawings_mean",
+    "label_zh": "信用卡月均支用水平偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC30_INSTLATE": {
+    "code": "RC30_INSTLATE",
+    "feature": "inst_late_ratio",
+    "label_zh": "历史分期逾期实付期数占比偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC31_NAMEINCOMETY": {
+    "code": "RC31_NAMEINCOMETY",
+    "feature": "name_income_type",
+    "label_zh": "申报收入来源类型对应历史稳定性偏弱",
+    "reason_dict_version": "reasons_v1.0.0"
+  },
+  "RC32_NAMEEDUCATIO": {
+    "code": "RC32_NAMEEDUCATIO",
+    "feature": "name_education_type",
+    "label_zh": "申报背景与历史履约统计分组风险偏高",
+    "reason_dict_version": "reasons_v1.0.0"
+  }
+}

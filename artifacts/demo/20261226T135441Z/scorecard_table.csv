@@ -1,0 +1,172 @@
+feature,reason_code,dtype,direction,iv,vif,coefficient,bin_id,bin_type,boundary,count,goods,bads,bad_rate,woe,points,reference_points
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B0,ordinary,"[-inf, 73039.5)",350,303,47,0.134286,-0.420453,-2,2
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B1,ordinary,"[73039.5, 94251.2)",700,606,94,0.134286,-0.416,-2,2
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B2,ordinary,"[94251.2, 145622)",2100,1875,225,0.107143,-0.156795,-1,2
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B3,ordinary,"[145622, 174099)",1050,951,99,0.094286,-0.017223,0,2
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B4,ordinary,"[174099, 283198)",2100,1953,147,0.07,0.308444,1,2
+amt_income_total,RC01_AMTINCOMETOT,numeric,non_increasing,0.089907,1.867851,-0.144735,B5,ordinary,"[283198, +inf)",700,662,38,0.054286,0.570257,2,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B0,ordinary,"[-inf, 7088.35)",350,338,12,0.034286,1.02369,2,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B1,ordinary,"[7088.35, 16848.9)",1750,1630,120,0.068571,0.329887,1,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B2,ordinary,"[16848.9, 22172.9)",1050,950,100,0.095238,-0.028275,0,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B3,ordinary,"[22172.9, 40144.3)",2450,2197,253,0.103265,-0.115393,0,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B4,ordinary,"[40144.3, 53466.6)",700,623,77,0.11,-0.190034,0,2
+amt_annuity,RC02_AMTANNUITY,numeric,non_decreasing,0.080967,4.946384,-0.05661,B5,ordinary,"[53466.6, +inf)",700,612,88,0.125714,-0.340559,-1,2
+amt_goods_price,RC03_AMTGOODSPRIC,numeric,non_decreasing,0.03485,2.532283,-0.049793,B0,ordinary,"[-inf, 137272)",350,337,13,0.037143,0.943083,1,1
+amt_goods_price,RC03_AMTGOODSPRIC,numeric,non_decreasing,0.03485,2.532283,-0.049793,B1,ordinary,"[137272, 251609)",1050,958,92,0.087619,0.062368,0,1
+amt_goods_price,RC03_AMTGOODSPRIC,numeric,non_decreasing,0.03485,2.532283,-0.049793,B2,ordinary,"[251609, 425334)",2100,1906,194,0.092381,0.0068,0,1
+amt_goods_price,RC03_AMTGOODSPRIC,numeric,non_decreasing,0.03485,2.532283,-0.049793,B3,ordinary,"[425334, 533350)",1050,945,105,0.1,-0.08279,0,1
+amt_goods_price,RC03_AMTGOODSPRIC,numeric,non_decreasing,0.03485,2.532283,-0.049793,B4,ordinary,"[533350, +inf)",2450,2204,246,0.100408,-0.084899,0,1
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,B0,ordinary,"[-inf, 8.03285)",3150,2786,364,0.115556,-0.24109,-1,3
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,B1,ordinary,"[8.03285, 10.3316)",860,782,78,0.090698,0.02429,0,3
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,B2,ordinary,"[10.3316, 11.9562)",572,530,42,0.073427,0.249211,1,3
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,B3,ordinary,"[11.9562, 14.1722)",574,544,30,0.052265,0.607036,2,3
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,B4,ordinary,"[14.1722, +inf)",573,557,16,0.027923,1.244997,3,3
+employed_years,RC04_EMPLOYEDYEAR,numeric,non_increasing,0.13502,1.12651,-0.097406,__MISSING__,missing,MISSING,1271,1151,120,0.094414,-0.017934,0,3
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B0,ordinary,"[-inf, 0.298271)",447,349,98,0.219239,-1.007972,-4,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B1,ordinary,"[0.298271, 0.380688)",447,379,68,0.152125,-0.562398,-2,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B2,ordinary,"[0.380688, 0.472776)",670,595,75,0.11194,-0.20915,-1,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B3,ordinary,"[0.472776, 0.600987)",1117,1028,89,0.079678,0.167199,1,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B4,ordinary,"[0.600987, 0.76209)",1117,1057,60,0.053715,0.586601,2,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,B5,ordinary,"[0.76209, +inf)",671,656,15,0.022355,1.471664,6,6
+ext_source_1,RC05_EXTSOURCE1,numeric,non_increasing,0.291734,1.441921,-0.130504,__MISSING__,missing,MISSING,2531,2286,245,0.0968,-0.042938,0,6
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B0,ordinary,"[-inf, 0.314232)",1029,809,220,0.2138,-0.9739,-7,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B1,ordinary,"[0.314232, 0.395295)",685,578,107,0.156204,-0.591471,-5,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B2,ordinary,"[0.395295, 0.484817)",1028,915,113,0.109922,-0.186751,-1,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B3,ordinary,"[0.484817, 0.593789)",1371,1265,106,0.077316,0.200659,2,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B4,ordinary,"[0.593789, 0.764413)",1714,1645,69,0.040257,0.890054,7,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,B5,ordinary,"[0.764413, +inf)",1029,1005,24,0.023324,1.440149,11,11
+ext_source_2,RC06_EXTSOURCE2,numeric,non_increasing,0.571145,2.730899,-0.264668,__MISSING__,missing,MISSING,144,133,11,0.076389,0.177336,1,11
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B0,ordinary,"[-inf, 0.300794)",843,662,181,0.214709,-0.979654,-5,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B1,ordinary,"[0.300794, 0.409983)",843,724,119,0.141163,-0.472253,-3,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B2,ordinary,"[0.409983, 0.519068)",1124,1024,100,0.088968,0.047384,0,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B3,ordinary,"[0.519068, 0.662694)",1405,1321,84,0.059786,0.475353,3,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B4,ordinary,"[0.662694, 0.74155)",562,540,22,0.039146,0.904561,5,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,B5,ordinary,"[0.74155, +inf)",843,823,20,0.023725,1.41872,8,8
+ext_source_3,RC07_EXTSOURCE3,numeric,non_increasing,0.425658,2.025885,-0.191118,__MISSING__,missing,MISSING,1380,1256,124,0.089855,0.037361,0,8
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B0,ordinary,"[-inf, 0.192643)",699,530,169,0.241774,-1.133452,-6,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B1,ordinary,"[0.192643, 0.27815)",699,587,112,0.160229,-0.621496,-3,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B2,ordinary,"[0.27815, 0.368862)",1049,912,137,0.130601,-0.381854,-2,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B3,ordinary,"[0.368862, 0.420848)",699,630,69,0.098712,-0.069232,0,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B4,ordinary,"[0.420848, 0.58005)",2097,1980,117,0.055794,0.550248,3,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,B5,ordinary,"[0.58005, +inf)",1748,1702,46,0.026316,1.325982,7,7
+ext_source_min,RC08_EXTSOURCEMIN,numeric,non_increasing,0.608901,4.192512,-0.187196,__MISSING__,missing,MISSING,9,9,0,0.0,0.67002,4,7
+def_30_cnt_social_circle,RC09_DEF30CNTSOCI,numeric,non_decreasing,0.02314,1.014738,-0.047138,B0,ordinary,"[-inf, 1)",6388,5822,566,0.088604,0.05215,0,0
+def_30_cnt_social_circle,RC09_DEF30CNTSOCI,numeric,non_decreasing,0.02314,1.014738,-0.047138,B1,ordinary,"[1, +inf)",612,528,84,0.137255,-0.444567,-1,0
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,B0,ordinary,"[-inf, 1)",1545,1458,87,0.056311,0.53842,2,2
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,B1,ordinary,"[1, 2)",1823,1677,146,0.080088,0.162929,0,2
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,B2,ordinary,"[2, 3)",1417,1267,150,0.105857,-0.144267,0,2
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,B3,ordinary,"[3, 4)",818,716,102,0.124694,-0.33059,-1,2
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,B4,ordinary,"[4, +inf)",576,476,100,0.173611,-0.718795,-2,2
+amt_req_credit_bureau_year,RC10_AMTREQCREDIT,numeric,non_decreasing,0.136939,1.165235,-0.099118,__MISSING__,missing,MISSING,821,756,65,0.079172,0.171547,0,2
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B0,ordinary,"[-inf, 1.92116)",1050,1004,46,0.04381,0.797688,4,4
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B1,ordinary,"[1.92116, 2.72216)",1400,1314,86,0.061429,0.445962,2,4
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B2,ordinary,"[2.72216, 3.4899)",1750,1614,136,0.077714,0.195351,1,4
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B3,ordinary,"[3.4899, 3.66114)",350,316,34,0.097143,-0.058741,0,4
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B4,ordinary,"[3.66114, 4.76588)",1750,1521,229,0.130857,-0.383556,-2,4
+credit_to_income_ratio,RC11_CREDITTOINCO,numeric,non_decreasing,0.217824,2.034709,-0.165247,B5,ordinary,"[4.76588, +inf)",700,581,119,0.17,-0.692811,-3,4
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B0,ordinary,"[-inf, 12.0486)",350,291,59,0.168571,-0.686042,-3,3
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B1,ordinary,"[12.0486, 14.8817)",700,587,113,0.161429,-0.631032,-3,3
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B2,ordinary,"[14.8817, 17.4809)",1050,934,116,0.110476,-0.192985,-1,3
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B3,ordinary,"[17.4809, 23.3066)",3150,2884,266,0.084444,0.106627,0,3
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B4,ordinary,"[23.3066, 25.0148)",700,653,47,0.067143,0.346508,1,3
+credit_to_annuity_ratio,RC12_CREDITTOANNU,numeric,non_increasing,0.163656,1.563704,-0.142766,B5,ordinary,"[25.0148, +inf)",1050,1001,49,0.046667,0.732176,3,3
+bureau_max_day_overdue,RC13_BUREAUMAXDAY,numeric,non_decreasing,0.116654,3.425175,-0.051907,B0,ordinary,"[-inf, 31)",4750,4388,362,0.076211,0.217238,0,0
+bureau_max_day_overdue,RC13_BUREAUMAXDAY,numeric,non_decreasing,0.116654,3.425175,-0.051907,B1,ordinary,"[31, 113)",598,508,90,0.150502,-0.550365,-1,0
+bureau_max_day_overdue,RC13_BUREAUMAXDAY,numeric,non_decreasing,0.116654,3.425175,-0.051907,B2,ordinary,"[113, +inf)",599,497,102,0.170284,-0.696748,-1,0
+bureau_max_day_overdue,RC13_BUREAUMAXDAY,numeric,non_decreasing,0.116654,3.425175,-0.051907,__MISSING__,missing,MISSING,1053,957,96,0.091168,0.018302,0,0
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B0,ordinary,"[-inf, 56495.7)",2800,2608,192,0.068571,0.331329,1,1
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B1,ordinary,"[56495.7, 85606)",700,641,59,0.084286,0.102728,0,1
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B2,ordinary,"[85606, 166314)",1400,1265,135,0.096429,-0.040854,0,1
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B3,ordinary,"[166314, 228282)",700,628,72,0.102857,-0.115356,0,1
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B4,ordinary,"[228282, 345519)",700,620,80,0.114286,-0.232837,0,1
+bureau_debt_sum_total,RC14_BUREAUDEBTSU,numeric,non_decreasing,0.096498,1.468608,-0.060975,B5,ordinary,"[345519, +inf)",700,588,112,0.16,-0.620482,-1,1
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B0,ordinary,"[-inf, 0.0906511)",595,584,11,0.018487,1.653991,9,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B1,ordinary,"[0.0906511, 0.192635)",892,845,47,0.052691,0.60478,3,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B2,ordinary,"[0.192635, 0.294036)",1189,1102,87,0.073171,0.259278,1,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B3,ordinary,"[0.294036, 0.493516)",2081,1882,199,0.095627,-0.029877,0,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B4,ordinary,"[0.493516, 0.598211)",595,509,86,0.144538,-0.501133,-3,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,B5,ordinary,"[0.598211, +inf)",595,471,124,0.208403,-0.942805,-5,9
+bureau_debt_to_credit_ratio,RC15_BUREAUDEBTTO,numeric,non_decreasing,0.305979,1.527125,-0.190108,__MISSING__,missing,MISSING,1053,957,96,0.091168,0.020364,0,9
+bureau_overdue_to_credit_ratio,RC16_BUREAUOVERDU,numeric,non_decreasing,0.132999,3.355756,-0.12704,B0,ordinary,"[-inf, 0.013252)",4757,4398,359,0.075468,0.227824,1,1
+bureau_overdue_to_credit_ratio,RC16_BUREAUOVERDU,numeric,non_decreasing,0.132999,3.355756,-0.12704,B1,ordinary,"[0.013252, 0.0719297)",595,512,83,0.139496,-0.462026,-2,1
+bureau_overdue_to_credit_ratio,RC16_BUREAUOVERDU,numeric,non_decreasing,0.132999,3.355756,-0.12704,B2,ordinary,"[0.0719297, +inf)",595,483,112,0.188235,-0.818382,-3,1
+bureau_overdue_to_credit_ratio,RC16_BUREAUOVERDU,numeric,non_decreasing,0.132999,3.355756,-0.12704,__MISSING__,missing,MISSING,1053,957,96,0.091168,0.018302,0,1
+bb_overdue_month_sum,RC17_BBOVERDUEMON,numeric,non_decreasing,0.176506,2.323153,-0.09469,B0,ordinary,"[-inf, 1)",4856,4498,358,0.073723,0.25309,1,1
+bb_overdue_month_sum,RC17_BBOVERDUEMON,numeric,non_decreasing,0.176506,2.323153,-0.09469,B1,ordinary,"[1, 2)",1287,1156,131,0.101787,-0.102334,0,1
+bb_overdue_month_sum,RC17_BBOVERDUEMON,numeric,non_decreasing,0.176506,2.323153,-0.09469,B2,ordinary,"[2, 2.05)",507,434,73,0.143984,-0.49957,-1,1
+bb_overdue_month_sum,RC17_BBOVERDUEMON,numeric,non_decreasing,0.176506,2.323153,-0.09469,B3,ordinary,"[2.05, +inf)",350,262,88,0.251429,-1.189232,-3,1
+bb_ever_overdue_bureau_ratio,RC18_BBEVEROVERDU,numeric,non_decreasing,0.191009,2.129768,-0.134482,B0,ordinary,"[-inf, 0.333333)",2939,2762,177,0.060225,0.46844,2,2
+bb_ever_overdue_bureau_ratio,RC18_BBEVEROVERDU,numeric,non_decreasing,0.191009,2.129768,-0.134482,B1,ordinary,"[0.333333, 0.666667)",958,867,91,0.09499,-0.027204,0,2
+bb_ever_overdue_bureau_ratio,RC18_BBEVEROVERDU,numeric,non_decreasing,0.191009,2.129768,-0.134482,B2,ordinary,"[0.666667, +inf)",1131,933,198,0.175066,-0.728329,-3,2
+bb_ever_overdue_bureau_ratio,RC18_BBEVEROVERDU,numeric,non_decreasing,0.191009,2.129768,-0.134482,__MISSING__,missing,MISSING,1972,1788,184,0.093306,-0.004997,0,2
+prev_refused_count,RC19_PREVREFUSEDC,numeric,non_decreasing,0.144478,2.121292,-0.063374,B0,ordinary,"[-inf, 1)",4500,4186,314,0.069778,0.311467,1,1
+prev_refused_count,RC19_PREVREFUSEDC,numeric,non_decreasing,0.144478,2.121292,-0.063374,B1,ordinary,"[1, 2)",1799,1583,216,0.120067,-0.287367,-1,1
+prev_refused_count,RC19_PREVREFUSEDC,numeric,non_decreasing,0.144478,2.121292,-0.063374,B2,ordinary,"[2, +inf)",701,581,120,0.171184,-0.703208,-1,1
+prev_approved_ratio,RC20_PREVAPPROVED,numeric,non_increasing,0.149174,4.165281,-0.100329,B0,ordinary,"[-inf, 0.5)",1227,1038,189,0.154034,-0.574649,-2,1
+prev_approved_ratio,RC20_PREVAPPROVED,numeric,non_increasing,0.149174,4.165281,-0.100329,B1,ordinary,"[0.5, 0.666667)",1023,919,104,0.101662,-0.10115,0,1
+prev_approved_ratio,RC20_PREVAPPROVED,numeric,non_increasing,0.149174,4.165281,-0.100329,B2,ordinary,"[0.666667, 0.75)",624,561,63,0.100962,-0.096221,0,1
+prev_approved_ratio,RC20_PREVAPPROVED,numeric,non_increasing,0.149174,4.165281,-0.100329,B3,ordinary,"[0.75, +inf)",3393,3178,215,0.063366,0.415411,1,1
+prev_approved_ratio,RC20_PREVAPPROVED,numeric,non_increasing,0.149174,4.165281,-0.100329,__MISSING__,missing,MISSING,733,654,79,0.107776,-0.167678,0,1
+prev_amt_application_mean,RC21_PREVAMTAPPLI,numeric,non_decreasing,0.022387,1.050222,-0.101366,B0,ordinary,"[-inf, 50235)",940,877,63,0.067021,0.350244,1,1
+prev_amt_application_mean,RC21_PREVAMTAPPLI,numeric,non_decreasing,0.022387,1.050222,-0.101366,B1,ordinary,"[50235, 135600)",3760,3411,349,0.092819,0.002611,0,1
+prev_amt_application_mean,RC21_PREVAMTAPPLI,numeric,non_decreasing,0.022387,1.050222,-0.101366,B2,ordinary,"[135600, 192445)",940,852,88,0.093617,-0.010622,0,1
+prev_amt_application_mean,RC21_PREVAMTAPPLI,numeric,non_decreasing,0.022387,1.050222,-0.101366,B3,ordinary,"[192445, +inf)",627,556,71,0.113238,-0.223823,-1,1
+prev_amt_application_mean,RC21_PREVAMTAPPLI,numeric,non_decreasing,0.022387,1.050222,-0.101366,__MISSING__,missing,MISSING,733,654,79,0.107776,-0.167678,0,1
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B0,ordinary,"[-inf, 0.170183)",940,811,129,0.137234,-0.439215,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B1,ordinary,"[0.170183, 0.403113)",627,553,74,0.118022,-0.268956,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B2,ordinary,"[0.403113, 0.607303)",627,556,71,0.113238,-0.222449,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B3,ordinary,"[0.607303, 0.785862)",626,566,60,0.095847,-0.037585,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B4,ordinary,"[0.785862, 0.897716)",627,567,60,0.095694,-0.035821,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,B5,ordinary,"[0.897716, +inf)",2820,2643,177,0.062766,0.42647,0,0
+prev_credit_to_app_ratio,RC22_PREVCREDITTO,numeric,non_increasing,0.107973,3.830754,-0.017456,__MISSING__,missing,MISSING,733,654,79,0.107776,-0.166304,0,0
+pos_max_dpd,RC23_POSMAXDPD,numeric,non_decreasing,0.128516,3.402011,-0.050829,B0,ordinary,"[-inf, 17)",3923,3652,271,0.06908,0.323412,0,0
+pos_max_dpd,RC23_POSMAXDPD,numeric,non_decreasing,0.128516,3.402011,-0.050829,B1,ordinary,"[17, 46)",554,477,77,0.138989,-0.457506,-1,0
+pos_max_dpd,RC23_POSMAXDPD,numeric,non_decreasing,0.128516,3.402011,-0.050829,B2,ordinary,"[46, 72)",570,489,81,0.142105,-0.483011,-1,0
+pos_max_dpd,RC23_POSMAXDPD,numeric,non_decreasing,0.128516,3.402011,-0.050829,B3,ordinary,"[72, +inf)",566,479,87,0.15371,-0.574687,-1,0
+pos_max_dpd,RC23_POSMAXDPD,numeric,non_decreasing,0.128516,3.402011,-0.050829,__MISSING__,missing,MISSING,1387,1253,134,0.096611,-0.043662,0,0
+pos_dpd_contract_ratio,RC24_POSDPDCONTRA,numeric,non_decreasing,0.166362,3.468925,-0.109892,B0,ordinary,"[-inf, 0.333333)",3785,3538,247,0.065258,0.383567,1,1
+pos_dpd_contract_ratio,RC24_POSDPDCONTRA,numeric,non_decreasing,0.166362,3.468925,-0.109892,B1,ordinary,"[0.333333, 0.5)",378,338,40,0.10582,-0.153258,0,1
+pos_dpd_contract_ratio,RC24_POSDPDCONTRA,numeric,non_decreasing,0.166362,3.468925,-0.109892,B2,ordinary,"[0.5, +inf)",1450,1221,229,0.157931,-0.604549,-2,1
+pos_dpd_contract_ratio,RC24_POSDPDCONTRA,numeric,non_decreasing,0.166362,3.468925,-0.109892,__MISSING__,missing,MISSING,1387,1253,134,0.096611,-0.04435,0,1
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B0,ordinary,"[-inf, 0.228394)",643,627,16,0.024883,1.363965,5,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B1,ordinary,"[0.228394, 0.31972)",482,463,19,0.039419,0.893973,3,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B2,ordinary,"[0.31972, 0.401916)",481,454,27,0.056133,0.530593,2,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B3,ordinary,"[0.401916, 0.510037)",643,576,67,0.104199,-0.129571,0,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B4,ordinary,"[0.510037, 0.616963)",482,422,60,0.124481,-0.330873,-1,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,B5,ordinary,"[0.616963, +inf)",482,378,104,0.215768,-0.98739,-3,5
+cc_utilization_ratio,RC25_CCUTILIZATIO,numeric,non_decreasing,0.263861,2.284003,-0.121395,__MISSING__,missing,MISSING,3787,3430,357,0.09427,-0.013093,0,5
+cc_max_dpd,RC26_CCMAXDPD,numeric,non_decreasing,0.043012,1.132529,0.004169,B0,ordinary,"[-inf, 7)",2406,2224,182,0.075644,0.223368,0,0
+cc_max_dpd,RC26_CCMAXDPD,numeric,non_decreasing,0.043012,1.132529,0.004169,B1,ordinary,"[7, +inf)",808,697,111,0.137376,-0.443691,0,0
+cc_max_dpd,RC26_CCMAXDPD,numeric,non_decreasing,0.043012,1.132529,0.004169,__MISSING__,missing,MISSING,3786,3429,357,0.094295,-0.016134,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B0,ordinary,"[-inf, 2181.29)",482,465,17,0.03527,1.006493,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B1,ordinary,"[2181.29, 4366.24)",643,603,40,0.062208,0.427025,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B2,ordinary,"[4366.24, 6458.37)",643,590,53,0.082426,0.126869,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B3,ordinary,"[6458.37, 8647.92)",482,429,53,0.109959,-0.191479,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B4,ordinary,"[8647.92, 11573.8)",482,427,55,0.114108,-0.232847,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,B5,ordinary,"[11573.8, +inf)",482,407,75,0.155602,-0.58851,0,0
+cc_drawings_mean,RC27_CCDRAWINGSME,numeric,non_decreasing,0.099475,1.906853,0.010049,__MISSING__,missing,MISSING,3786,3429,357,0.094295,-0.013384,0,0
+inst_underpaid_count,RC28_INSTUNDERPAI,numeric,non_decreasing,0.214289,3.169479,-0.098211,B0,ordinary,"[-inf, 1)",3844,3601,243,0.063215,0.417508,1,1
+inst_underpaid_count,RC28_INSTUNDERPAI,numeric,non_decreasing,0.214289,3.169479,-0.098211,B1,ordinary,"[1, 2)",1722,1551,171,0.099303,-0.074086,0,1
+inst_underpaid_count,RC28_INSTUNDERPAI,numeric,non_decreasing,0.214289,3.169479,-0.098211,B2,ordinary,"[2, 3)",771,669,102,0.132296,-0.399812,-1,1
+inst_underpaid_count,RC28_INSTUNDERPAI,numeric,non_decreasing,0.214289,3.169479,-0.098211,B3,ordinary,"[3, +inf)",663,529,134,0.202112,-0.906111,-3,1
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B0,ordinary,"[-inf, 0.726866)",592,496,96,0.162162,-0.636378,-3,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B1,ordinary,"[0.726866, 0.861398)",887,761,126,0.142052,-0.479371,-2,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B2,ordinary,"[0.861398, 0.910288)",592,513,79,0.133446,-0.408926,-2,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B3,ordinary,"[0.910288, 0.952541)",592,528,64,0.108108,-0.171041,-1,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B4,ordinary,"[0.952541, 1)",526,484,42,0.079848,0.159195,1,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,B5,ordinary,"[1, +inf)",2728,2596,132,0.048387,0.700918,4,4
+inst_paid_to_due_ratio,RC29_INSTPAIDTODU,numeric,non_increasing,0.246955,2.805159,-0.173765,__MISSING__,missing,MISSING,1083,972,111,0.102493,-0.108573,-1,4
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B0,ordinary,"[-inf, 0.0769231)",2332,2206,126,0.054031,0.584502,2,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B1,ordinary,"[0.0769231, 0.142857)",743,695,48,0.064603,0.388649,2,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B2,ordinary,"[0.142857, 0.25)",1144,1041,103,0.090035,0.034427,0,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B3,ordinary,"[0.25, 0.294118)",512,458,54,0.105469,-0.144659,-1,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B4,ordinary,"[0.294118, 0.4)",506,426,80,0.158103,-0.607063,-3,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,B5,ordinary,"[0.4, +inf)",680,552,128,0.188235,-0.815894,-3,2
+inst_late_ratio,RC30_INSTLATE,numeric,non_decreasing,0.23078,1.260549,-0.143994,__MISSING__,missing,MISSING,1083,972,111,0.102493,-0.108573,0,2
+inst_paid_amt_sum,RC31_INSTPAIDAMTS,numeric,non_increasing,0.022356,1.212955,-0.074425,B0,ordinary,"[-inf, 17768)",1400,1256,144,0.102857,-0.112987,0,1
+inst_paid_amt_sum,RC31_INSTPAIDAMTS,numeric,non_increasing,0.022356,1.212955,-0.074425,B1,ordinary,"[17768, 79744.1)",3150,2847,303,0.09619,-0.036977,0,1
+inst_paid_amt_sum,RC31_INSTPAIDAMTS,numeric,non_increasing,0.022356,1.212955,-0.074425,B2,ordinary,"[79744.1, 134163)",1750,1591,159,0.090857,0.024596,0,1
+inst_paid_amt_sum,RC31_INSTPAIDAMTS,numeric,non_increasing,0.022356,1.212955,-0.074425,B3,ordinary,"[134163, 156384)",350,323,27,0.077143,0.189221,0,1
+inst_paid_amt_sum,RC31_INSTPAIDAMTS,numeric,non_increasing,0.022356,1.212955,-0.074425,B4,ordinary,"[156384, +inf)",350,333,17,0.048571,0.671649,1,1
+name_education_type,RC32_NAMEEDUCATIO,categorical,non_decreasing,0.028707,1.015777,-0.070697,C0,ordinary,Lower secondary | Higher education,1799,1674,125,0.069483,0.313106,1,1
+name_education_type,RC32_NAMEEDUCATIO,categorical,non_decreasing,0.028707,1.015777,-0.070697,C1,ordinary,Incomplete higher | Secondary / secondary special,5201,4676,525,0.100942,-0.091903,0,1

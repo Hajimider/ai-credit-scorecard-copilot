@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-credit_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+      POSTGRES_DB: ${POSTGRES_DB:-credit_demo}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-credit_app} -d ${POSTGRES_DB:-credit_demo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-credit_app}:${POSTGRES_PASSWORD:-change_me_local_only}@db:5432/${POSTGRES_DB:-credit_demo}
+    command: ["credit-copilot", "migrate"]
+    restart: "no"
+
+  pipeline:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-credit_app}:${POSTGRES_PASSWORD:-change_me_local_only}@db:5432/${POSTGRES_DB:-credit_demo}
+      ARTIFACTS_DIR: /app/artifacts
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./artifacts:/app/artifacts
+    entrypoint: ["credit-copilot", "run-all", "--to-postgres"]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-credit_app}:${POSTGRES_PASSWORD:-change_me_local_only}@db:5432/${POSTGRES_DB:-credit_demo}
+      ARTIFACTS_DIR: /app/artifacts
+      CREDIT_MODE: ${CREDIT_MODE:-demo}
+      CREDIT_API_KEY: ${CREDIT_API_KEY:-}
+      CREDIT_ALLOW_ONLINE_LLM: ${CREDIT_ALLOW_ONLINE_LLM:-false}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    command: ["credit-copilot", "serve", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  pg18_data:

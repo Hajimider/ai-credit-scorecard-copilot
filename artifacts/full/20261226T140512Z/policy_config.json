@@ -1,0 +1,50 @@
+{
+  "policy_version": "policy_v1.0.0",
+  "reject_pd": 0.15,
+  "reject_score_cutoff": 565,
+  "base_apr": 0.12,
+  "lgd": 0.6,
+  "r_fund": 0.04,
+  "grade_table": [
+    {
+      "grade": "A",
+      "pd_min": 0.0,
+      "pd_max": 0.03,
+      "limit_multiplier": 1.2,
+      "pricing_multiplier": 0.85,
+      "initial_action": "APPROVE"
+    },
+    {
+      "grade": "B",
+      "pd_min": 0.03,
+      "pd_max": 0.06,
+      "limit_multiplier": 1.0,
+      "pricing_multiplier": 1.0,
+      "initial_action": "APPROVE"
+    },
+    {
+      "grade": "C",
+      "pd_min": 0.06,
+      "pd_max": 0.1,
+      "limit_multiplier": 0.8,
+      "pricing_multiplier": 1.2,
+      "initial_action": "APPROVE"
+    },
+    {
+      "grade": "D",
+      "pd_min": 0.1,
+      "pd_max": 0.15,
+      "limit_multiplier": 0.5,
+      "pricing_multiplier": 1.4,
+      "initial_action": "REVIEW"
+    },
+    {
+      "grade": "E",
+      "pd_min": 0.15,
+      "pd_max": 1.0,
+      "limit_multiplier": 0.0,
+      "pricing_multiplier": 0.0,
+      "initial_action": "REJECT"
+    }
+  ]
+}

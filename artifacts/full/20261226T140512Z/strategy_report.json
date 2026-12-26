@@ -1,0 +1,672 @@
+{
+  "approval_curves": {
+    "scorecard": [
+      {
+        "target_approval_rate": 0.1,
+        "approved_count": 4612,
+        "actual_approval_rate": 0.099985,
+        "approved_bad_rate": 0.012142,
+        "total_ev": 239128410.82,
+        "total_exposure": 3364227823.5
+      },
+      {
+        "target_approval_rate": 0.15,
+        "approved_count": 6919,
+        "actual_approval_rate": 0.149999,
+        "approved_bad_rate": 0.013875,
+        "total_ev": 343655032.76,
+        "total_exposure": 4950613224.0
+      },
+      {
+        "target_approval_rate": 0.2,
+        "approved_count": 9225,
+        "actual_approval_rate": 0.199991,
+        "approved_bad_rate": 0.015501,
+        "total_ev": 443116151.84,
+        "total_exposure": 6525795969.0
+      },
+      {
+        "target_approval_rate": 0.25,
+        "approved_count": 11531,
+        "actual_approval_rate": 0.249984,
+        "approved_bad_rate": 0.017258,
+        "total_ev": 535945628.79,
+        "total_exposure": 8063730000.0
+      },
+      {
+        "target_approval_rate": 0.3,
+        "approved_count": 13838,
+        "actual_approval_rate": 0.299998,
+        "approved_bad_rate": 0.018644,
+        "total_ev": 621126358.72,
+        "total_exposure": 9548404789.5
+      },
+      {
+        "target_approval_rate": 0.35,
+        "approved_count": 16144,
+        "actual_approval_rate": 0.34999,
+        "approved_bad_rate": 0.020627,
+        "total_ev": 699122724.44,
+        "total_exposure": 10988077275.0
+      },
+      {
+        "target_approval_rate": 0.4,
+        "approved_count": 18450,
+        "actual_approval_rate": 0.399983,
+        "approved_bad_rate": 0.022493,
+        "total_ev": 774451795.5,
+        "total_exposure": 12472109302.5
+      },
+      {
+        "target_approval_rate": 0.45,
+        "approved_count": 20757,
+        "actual_approval_rate": 0.449997,
+        "approved_bad_rate": 0.025004,
+        "total_ev": 841504908.01,
+        "total_exposure": 13898561355.0
+      },
+      {
+        "target_approval_rate": 0.5,
+        "approved_count": 23063,
+        "actual_approval_rate": 0.499989,
+        "approved_bad_rate": 0.028054,
+        "total_ev": 900763166.85,
+        "total_exposure": 15281983660.5
+      },
+      {
+        "target_approval_rate": 0.55,
+        "approved_count": 25369,
+        "actual_approval_rate": 0.549982,
+        "approved_bad_rate": 0.030589,
+        "total_ev": 952768665.53,
+        "total_exposure": 16649984817.0
+      },
+      {
+        "target_approval_rate": 0.6,
+        "approved_count": 27676,
+        "actual_approval_rate": 0.599996,
+        "approved_bad_rate": 0.033422,
+        "total_ev": 996514667.15,
+        "total_exposure": 17992166935.5
+      },
+      {
+        "target_approval_rate": 0.65,
+        "approved_count": 29982,
+        "actual_approval_rate": 0.649988,
+        "approved_bad_rate": 0.036555,
+        "total_ev": 1031654710.28,
+        "total_exposure": 19330799265.0
+      },
+      {
+        "target_approval_rate": 0.7,
+        "approved_count": 32288,
+        "actual_approval_rate": 0.69998,
+        "approved_bad_rate": 0.040356,
+        "total_ev": 1056253805.0,
+        "total_exposure": 20645281246.5
+      },
+      {
+        "target_approval_rate": 0.75,
+        "approved_count": 34595,
+        "actual_approval_rate": 0.749995,
+        "approved_bad_rate": 0.043879,
+        "total_ev": 1068387434.45,
+        "total_exposure": 21911889762.0
+      },
+      {
+        "target_approval_rate": 0.8,
+        "approved_count": 36901,
+        "actual_approval_rate": 0.799987,
+        "approved_bad_rate": 0.047966,
+        "total_ev": 1065852258.14,
+        "total_exposure": 23143453974.0
+      },
+      {
+        "target_approval_rate": 0.85,
+        "approved_count": 39207,
+        "actual_approval_rate": 0.849979,
+        "approved_bad_rate": 0.053001,
+        "total_ev": 1046085358.78,
+        "total_exposure": 24318443749.5
+      },
+      {
+        "target_approval_rate": 0.9,
+        "approved_count": 41514,
+        "actual_approval_rate": 0.899993,
+        "approved_bad_rate": 0.058655,
+        "total_ev": 1001993167.89,
+        "total_exposure": 25490928334.5
+      }
+    ],
+    "lightgbm": [
+      {
+        "target_approval_rate": 0.1,
+        "approved_count": 4612,
+        "actual_approval_rate": 0.099985,
+        "approved_bad_rate": 0.00954,
+        "total_ev": 212448812.34,
+        "total_exposure": 3015313510.5
+      },
+      {
+        "target_approval_rate": 0.15,
+        "approved_count": 6919,
+        "actual_approval_rate": 0.149999,
+        "approved_bad_rate": 0.01214,
+        "total_ev": 313076284.41,
+        "total_exposure": 4527197752.5
+      },
+      {
+        "target_approval_rate": 0.2,
+        "approved_count": 9225,
+        "actual_approval_rate": 0.199991,
+        "approved_bad_rate": 0.013117,
+        "total_ev": 410546125.17,
+        "total_exposure": 6042237988.5
+      },
+      {
+        "target_approval_rate": 0.25,
+        "approved_count": 11531,
+        "actual_approval_rate": 0.249984,
+        "approved_bad_rate": 0.01509,
+        "total_ev": 503163677.6,
+        "total_exposure": 7533691033.5
+      },
+      {
+        "target_approval_rate": 0.3,
+        "approved_count": 13838,
+        "actual_approval_rate": 0.299998,
+        "approved_bad_rate": 0.015681,
+        "total_ev": 592519778.86,
+        "total_exposure": 9030403872.0
+      },
+      {
+        "target_approval_rate": 0.35,
+        "approved_count": 16144,
+        "actual_approval_rate": 0.34999,
+        "approved_bad_rate": 0.01753,
+        "total_ev": 675373266.34,
+        "total_exposure": 10479541981.5
+      },
+      {
+        "target_approval_rate": 0.4,
+        "approved_count": 18450,
+        "actual_approval_rate": 0.399983,
+        "approved_bad_rate": 0.02,
+        "total_ev": 754584387.38,
+        "total_exposure": 11938965268.5
+      },
+      {
+        "target_approval_rate": 0.45,
+        "approved_count": 20757,
+        "actual_approval_rate": 0.449997,
+        "approved_bad_rate": 0.021968,
+        "total_ev": 826325717.75,
+        "total_exposure": 13344683827.5
+      },
+      {
+        "target_approval_rate": 0.5,
+        "approved_count": 23063,
+        "actual_approval_rate": 0.499989,
+        "approved_bad_rate": 0.024932,
+        "total_ev": 893062273.93,
+        "total_exposure": 14758182517.5
+      },
+      {
+        "target_approval_rate": 0.55,
+        "approved_count": 25369,
+        "actual_approval_rate": 0.549982,
+        "approved_bad_rate": 0.027396,
+        "total_ev": 954107114.13,
+        "total_exposure": 16185691813.5
+      },
+      {
+        "target_approval_rate": 0.6,
+        "approved_count": 27676,
+        "actual_approval_rate": 0.599996,
+        "approved_bad_rate": 0.030893,
+        "total_ev": 1005436845.33,
+        "total_exposure": 17551494373.5
+      },
+      {
+        "target_approval_rate": 0.65,
+        "approved_count": 29982,
+        "actual_approval_rate": 0.649988,
+        "approved_bad_rate": 0.03392,
+        "total_ev": 1047614721.72,
+        "total_exposure": 18910433983.5
+      },
+      {
+        "target_approval_rate": 0.7,
+        "approved_count": 32288,
+        "actual_approval_rate": 0.69998,
+        "approved_bad_rate": 0.037661,
+        "total_ev": 1078059394.86,
+        "total_exposure": 20215970392.5
+      },
+      {
+        "target_approval_rate": 0.75,
+        "approved_count": 34595,
+        "actual_approval_rate": 0.749995,
+        "approved_bad_rate": 0.041104,
+        "total_ev": 1095888424.66,
+        "total_exposure": 21556339020.0
+      },
+      {
+        "target_approval_rate": 0.8,
+        "approved_count": 36901,
+        "actual_approval_rate": 0.799987,
+        "approved_bad_rate": 0.045067,
+        "total_ev": 1096371661.02,
+        "total_exposure": 22861014007.5
+      },
+      {
+        "target_approval_rate": 0.85,
+        "approved_count": 39207,
+        "actual_approval_rate": 0.849979,
+        "approved_bad_rate": 0.050425,
+        "total_ev": 1074972908.9,
+        "total_exposure": 24144759243.0
+      },
+      {
+        "target_approval_rate": 0.9,
+        "approved_count": 41514,
+        "actual_approval_rate": 0.899993,
+        "approved_bad_rate": 0.056535,
+        "total_ev": 1024161067.43,
+        "total_exposure": 25356108195.0
+      }
+    ],
+    "xgboost": [
+      {
+        "target_approval_rate": 0.1,
+        "approved_count": 4612,
+        "actual_approval_rate": 0.099985,
+        "approved_bad_rate": 0.010624,
+        "total_ev": 211724863.1,
+        "total_exposure": 2989007847.0
+      },
+      {
+        "target_approval_rate": 0.15,
+        "approved_count": 6919,
+        "actual_approval_rate": 0.149999,
+        "approved_bad_rate": 0.012719,
+        "total_ev": 313561795.71,
+        "total_exposure": 4520826558.0
+      },
+      {
+        "target_approval_rate": 0.2,
+        "approved_count": 9225,
+        "actual_approval_rate": 0.199991,
+        "approved_bad_rate": 0.013117,
+        "total_ev": 408076318.75,
+        "total_exposure": 5995413207.0
+      },
+      {
+        "target_approval_rate": 0.25,
+        "approved_count": 11531,
+        "actual_approval_rate": 0.249984,
+        "approved_bad_rate": 0.01587,
+        "total_ev": 499489266.74,
+        "total_exposure": 7476999880.5
+      },
+      {
+        "target_approval_rate": 0.3,
+        "approved_count": 13838,
+        "actual_approval_rate": 0.299998,
+        "approved_bad_rate": 0.01691,
+        "total_ev": 588880274.36,
+        "total_exposure": 8986771359.0
+      },
+      {
+        "target_approval_rate": 0.35,
+        "approved_count": 16144,
+        "actual_approval_rate": 0.34999,
+        "approved_bad_rate": 0.017716,
+        "total_ev": 670526719.5,
+        "total_exposure": 10433154397.5
+      },
+      {
+        "target_approval_rate": 0.4,
+        "approved_count": 18450,
+        "actual_approval_rate": 0.399983,
+        "approved_bad_rate": 0.020108,
+        "total_ev": 749405220.54,
+        "total_exposure": 11910878446.5
+      },
+      {
+        "target_approval_rate": 0.45,
+        "approved_count": 20757,
+        "actual_approval_rate": 0.449997,
+        "approved_bad_rate": 0.022354,
+        "total_ev": 821114802.28,
+        "total_exposure": 13344907189.5
+      },
+      {
+        "target_approval_rate": 0.5,
+        "approved_count": 23063,
+        "actual_approval_rate": 0.499989,
+        "approved_bad_rate": 0.025062,
+        "total_ev": 885641103.53,
+        "total_exposure": 14744086951.5
+      },
+      {
+        "target_approval_rate": 0.55,
+        "approved_count": 25369,
+        "actual_approval_rate": 0.549982,
+        "approved_bad_rate": 0.028145,
+        "total_ev": 944523549.88,
+        "total_exposure": 16159044388.5
+      },
+      {
+        "target_approval_rate": 0.6,
+        "approved_count": 27676,
+        "actual_approval_rate": 0.599996,
+        "approved_bad_rate": 0.030965,
+        "total_ev": 994718882.4,
+        "total_exposure": 17547300630.0
+      },
+      {
+        "target_approval_rate": 0.65,
+        "approved_count": 29982,
+        "actual_approval_rate": 0.649988,
+        "approved_bad_rate": 0.03412,
+        "total_ev": 1035461325.19,
+        "total_exposure": 18920180691.0
+      },
+      {
+        "target_approval_rate": 0.7,
+        "approved_count": 32288,
+        "actual_approval_rate": 0.69998,
+        "approved_bad_rate": 0.037909,
+        "total_ev": 1064339185.36,
+        "total_exposure": 20242467022.5
+      },
+      {
+        "target_approval_rate": 0.75,
+        "approved_count": 34595,
+        "actual_approval_rate": 0.749995,
+        "approved_bad_rate": 0.040902,
+        "total_ev": 1080174869.52,
+        "total_exposure": 21555929263.5
+      },
+      {
+        "target_approval_rate": 0.8,
+        "approved_count": 36901,
+        "actual_approval_rate": 0.799987,
+        "approved_bad_rate": 0.0455,
+        "total_ev": 1079562451.63,
+        "total_exposure": 22889288353.5
+      },
+      {
+        "target_approval_rate": 0.85,
+        "approved_count": 39207,
+        "actual_approval_rate": 0.849979,
+        "approved_bad_rate": 0.050552,
+        "total_ev": 1057157134.36,
+        "total_exposure": 24146767701.0
+      },
+      {
+        "target_approval_rate": 0.9,
+        "approved_count": 41514,
+        "actual_approval_rate": 0.899993,
+        "approved_bad_rate": 0.056752,
+        "total_ev": 1007102765.77,
+        "total_exposure": 25370696047.5
+      }
+    ]
+  },
+  "swap_set": {
+    "approval_rate": 0.7,
+    "approved_volume_k": 32288,
+    "total_n": 46127,
+    "conservation_verified": true,
+    "both_approve": {
+      "count": 30062,
+      "bad_count": 1066,
+      "bad_rate": 0.03546,
+      "total_amount": 19223382411.0
+    },
+    "both_reject": {
+      "count": 11613,
+      "bad_count": 2198,
+      "bad_rate": 0.189271,
+      "total_amount": 6058289682.0
+    },
+    "swap_in": {
+      "count": 2226,
+      "bad_count": 150,
+      "bad_rate": 0.067385,
+      "total_amount": 992587981.5
+    },
+    "swap_out": {
+      "count": 2226,
+      "bad_count": 237,
+      "bad_rate": 0.106469,
+      "total_amount": 1421898835.5
+    },
+    "swap_bad_rate_diff": -0.039084,
+    "disclaimer": "Same-applicant, same-assumption offline counterfactual comparison on oot_proxy_test; estimated EV is not realized accounting profit and does not perform reject inference."
+  },
+  "swap_set_by_rate": {
+    "0.5": {
+      "approval_rate": 0.5,
+      "approved_volume_k": 23063,
+      "total_n": 46127,
+      "conservation_verified": true,
+      "both_approve": {
+        "count": 20470,
+        "bad_count": 464,
+        "bad_rate": 0.022667,
+        "total_amount": 13508722395.0
+      },
+      "both_reject": {
+        "count": 20471,
+        "bad_count": 2893,
+        "bad_rate": 0.141322,
+        "total_amount": 11164715127.0
+      },
+      "swap_in": {
+        "count": 2593,
+        "bad_count": 111,
+        "bad_rate": 0.042808,
+        "total_amount": 1249460122.5
+      },
+      "swap_out": {
+        "count": 2593,
+        "bad_count": 183,
+        "bad_rate": 0.070575,
+        "total_amount": 1773261265.5
+      },
+      "swap_bad_rate_diff": -0.027767,
+      "disclaimer": "Same-applicant, same-assumption offline counterfactual comparison on oot_proxy_test; estimated EV is not realized accounting profit and does not perform reject inference."
+    },
+    "0.7": {
+      "approval_rate": 0.7,
+      "approved_volume_k": 32288,
+      "total_n": 46127,
+      "conservation_verified": true,
+      "both_approve": {
+        "count": 30062,
+        "bad_count": 1066,
+        "bad_rate": 0.03546,
+        "total_amount": 19223382411.0
+      },
+      "both_reject": {
+        "count": 11613,
+        "bad_count": 2198,
+        "bad_rate": 0.189271,
+        "total_amount": 6058289682.0
+      },
+      "swap_in": {
+        "count": 2226,
+        "bad_count": 150,
+        "bad_rate": 0.067385,
+        "total_amount": 992587981.5
+      },
+      "swap_out": {
+        "count": 2226,
+        "bad_count": 237,
+        "bad_rate": 0.106469,
+        "total_amount": 1421898835.5
+      },
+      "swap_bad_rate_diff": -0.039084,
+      "disclaimer": "Same-applicant, same-assumption offline counterfactual comparison on oot_proxy_test; estimated EV is not realized accounting profit and does not perform reject inference."
+    },
+    "0.8": {
+      "approval_rate": 0.8,
+      "approved_volume_k": 36901,
+      "total_n": 46127,
+      "conservation_verified": true,
+      "both_approve": {
+        "count": 35151,
+        "bad_count": 1483,
+        "bad_rate": 0.042189,
+        "total_amount": 22110443325.0
+      },
+      "both_reject": {
+        "count": 7476,
+        "bad_count": 1701,
+        "bad_rate": 0.227528,
+        "total_amount": 3802134253.5
+      },
+      "swap_in": {
+        "count": 1750,
+        "bad_count": 180,
+        "bad_rate": 0.102857,
+        "total_amount": 750570682.5
+      },
+      "swap_out": {
+        "count": 1750,
+        "bad_count": 287,
+        "bad_rate": 0.164,
+        "total_amount": 1033010649.0
+      },
+      "swap_bad_rate_diff": -0.061143,
+      "disclaimer": "Same-applicant, same-assumption offline counterfactual comparison on oot_proxy_test; estimated EV is not realized accounting profit and does not perform reject inference."
+    }
+  },
+  "sensitivity_grid": {
+    "base_apr": 0.12,
+    "lgd_grid": [
+      0.4,
+      0.6,
+      0.8
+    ],
+    "r_fund_grid": [
+      0.02,
+      0.04,
+      0.06
+    ],
+    "cells": [
+      {
+        "lgd": 0.4,
+        "r_fund": 0.02,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 1683389216.48,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 1796488136.04
+      },
+      {
+        "lgd": 0.4,
+        "r_fund": 0.04,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 1239421455.0,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 1323714293.21
+      },
+      {
+        "lgd": 0.4,
+        "r_fund": 0.06,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 795453693.51,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 850940450.38
+      },
+      {
+        "lgd": 0.6,
+        "r_fund": 0.02,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 1510312388.91,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 1588176772.41
+      },
+      {
+        "lgd": 0.6,
+        "r_fund": 0.04,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 1066344627.42,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 1115402929.59
+      },
+      {
+        "lgd": 0.6,
+        "r_fund": 0.06,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 622376865.94,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 642629086.76
+      },
+      {
+        "lgd": 0.8,
+        "r_fund": 0.02,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 1337235561.34,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 1379865408.79
+      },
+      {
+        "lgd": 0.8,
+        "r_fund": 0.04,
+        "approve_count": 33945,
+        "approve_rate": 0.735903,
+        "review_count": 5488,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.042834,
+        "approved_total_ev": 893267799.85,
+        "approved_total_ead": 22198388074.2,
+        "quoted_total_ev": 907091565.96
+      },
+      {
+        "lgd": 0.8,
+        "r_fund": 0.06,
+        "approve_count": 31910,
+        "approve_rate": 0.691786,
+        "review_count": 7523,
+        "reject_count": 6694,
+        "approved_bad_rate": 0.039831,
+        "approved_total_ev": 454071211.78,
+        "approved_total_ead": 21294402982.2,
+        "quoted_total_ev": 434317723.13
+      }
+    ],
+    "disclosure": "One-year offline scenario assuming no prepayment and zero interest on defaulted loans; excludes operating costs, recovery timing discount, and sample selection bias."
+  }
+}
