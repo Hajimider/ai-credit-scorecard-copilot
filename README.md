@@ -4,6 +4,7 @@
 
 **`ai-credit-scorecard-copilot`**
 
+[![Live Portal](https://img.shields.io/badge/Live%20Portal-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://hajimider.github.io/ai-credit-scorecard-copilot/)
 [![Python](https://img.shields.io/badge/Python-3.10+-1B365D?style=flat-square)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-0D9488?style=flat-square)](src/credit/api/app.py)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-1D4ED8?style=flat-square)](compose.yaml)
@@ -12,7 +13,7 @@
 
 基于 Home Credit 7 张业务表构建的申请粒度违约评分卡、风险定价、Swap Set 对照与受控拒贷归因工程。
 
-[架构与约束](#架构与约束) · [全量实跑结果](#全量实跑结果) · [门户界面预览](#门户界面预览) · [本地运行](#本地运行) · [接口契约](#接口契约) · [方法边界与局限](#方法边界与局限)
+[在线静态门户](https://hajimider.github.io/ai-credit-scorecard-copilot/) · [架构与约束](#架构与约束) · [全量实跑结果](#全量实跑结果) · [门户界面预览](#门户界面预览) · [本地运行](#本地运行) · [接口契约](#接口契约) · [方法边界与局限](#方法边界与局限)
 
 </div>
 
@@ -26,6 +27,24 @@
 > 所有建模与评测规范均以 [`docs/architecture_spec.md`](docs/architecture_spec.md) 为单一约束文档。公开数据缺少绝对申请时间戳，下文所有 `oot_proxy_test` 指标均为申请序列尾部 15% 切分下的压力测试结果，不等同于真实跨时间窗口验证。
 
 ## 架构与约束
+
+```mermaid
+flowchart LR
+    RAW["Home Credit 7 表 CSV<br/>58,441,149 原始行"] --> AGG["先聚合后左连对账<br/>40,905,407 保留 · diff = 0"]
+    AGG --> MASTER["申请主表宽表<br/>307,511 笔 · 坏账率 8.07%"]
+    MASTER --> SPLIT["固定切分 (seed=2026)<br/>train / val_cal / val_strat / oot_proxy"]
+    SPLIT --> SC["单调 WOE/IV 评分卡<br/>32 特征 · 176 箱 · PDO 600/20"]
+    SPLIT --> CH["挑战者模型<br/>LightGBM / XGBoost"]
+    SC --> STRAT["五档定价 A–E<br/>与等人数 Swap Set 对照"]
+    CH --> STRAT
+    SC --> PG["PostgreSQL 18 审计库<br/>实时打分与幂等校验"]
+    PG --> API["FastAPI 服务<br/>POST /v1/credit/score"]
+    PG --> GUARD["敏感属性双向拦截<br/>+ RFC 6901 证据链"]
+    GUARD --> ADV["受控拒贷归因通知<br/>AdverseActionNotice"]
+    STRAT --> PORTAL["Apache ECharts 双模门户<br/>portal/index.html"]
+    ADV --> PORTAL
+    ADV --> EVAL["80 题离线回归评测<br/>80/80 · 零敏感泄漏"]
+```
 
 项目按职责拆分为独立可测的 Python 包（`src/credit/`）：
 
@@ -101,7 +120,9 @@
 
 ## 门户界面预览
 
-执行 `python scripts/build_portal.py` 会将脱敏快照编译为单文件交互门户 `portal/index.html`（内置双模探测：直接打开走离线快照，挂载至 FastAPI 同源地址时自动切为在线 API 调试模式）。
+在线演示直达：[**https://hajimider.github.io/ai-credit-scorecard-copilot/**](https://hajimider.github.io/ai-credit-scorecard-copilot/)
+
+执行 `python scripts/build_portal.py` 会将脱敏快照编译为单文件交互门户 `portal/index.html`（内置双模探测：通过 GitHub Pages 或直接打开走离线快照，挂载至 FastAPI 同源地址时自动切为在线 API 调试模式）。
 
 | 七表对账与模型总览 | 单调评分卡与稳定性 |
 | :---: | :---: |
