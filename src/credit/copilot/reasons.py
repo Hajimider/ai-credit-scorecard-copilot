@@ -1,4 +1,4 @@
-"""Approved compliant Chinese adverse-action reason dictionary and server-side template renderer."""
+"""Approved Chinese adverse-action reason dictionary and server-side demo template renderer."""
 
 from __future__ import annotations
 
@@ -95,10 +95,10 @@ FEATURE_LABEL_ZH: dict[str, str] = {
 
 
 def build_approved_reason_dict(reason_code_map: dict[str, str]) -> dict[str, dict[str, str]]:
-    """Build versioned approved compliant reason dictionary keyed by reason code."""
+    """Build versioned approved reason dictionary keyed by reason code."""
     out: dict[str, dict[str, str]] = {}
     for feat, code in reason_code_map.items():
-        label = FEATURE_LABEL_ZH.get(feat, f"合规风控评估因子（{code}）表现弱于基准最优分箱")
+        label = FEATURE_LABEL_ZH.get(feat, f"评分卡风控评估因子（{code}）表现弱于基准最优分箱")
         out[code] = {
             "code": code,
             "feature": feat,
@@ -132,11 +132,11 @@ def render_chinese_notice(
         )
         cut_str = f"（对应可达拒贷分界 {rej_cut} 分）" if rej_cut is not None else ""
         notice = (
-            f"【信贷审批结果说明（实验合规模板）】本次申请综合评分卡得分 {pts} 分，"
+            f"【信贷审批结果说明（拒贷理由码演示模板）】本次申请综合评分卡得分 {pts} 分，"
             f"校准违约概率 {pd_val:.2%}，风险等级 {grade} 档，达到策略风险门槛 {rej_pd:.2%}{cut_str}，"
             f"系统给出拒贷（REJECT）结论且未提供报价。"
             f"主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：{reason_lines}。"
-            f"注：本说明仅用于工程合规演示，不含任何受保护个人属性归因，实际通知须经地区法规审核。"
+            f"注：本说明仅用于拒贷理由码工程演示（未完成法规与公平认证），不含任何受保护个人属性归因。"
         )
         next_step = "如您认为信用信息存在更新或补充材料，可在 30 日内通过人工复核渠道申请复议，或在改善履约记录后重新提交申请。"
         return notice, next_step
@@ -163,9 +163,9 @@ def render_chinese_notice(
         reason_suffix = f"影响额度与定价档位的主要评分差距项：{reason_lines}。"
 
     notice = (
-        f"【额度与定价评估说明（实验合规模板）】本次申请综合评分卡得分 {pts} 分，"
+        f"【额度与定价评估说明（拒贷理由码演示模板）】本次申请综合评分卡得分 {pts} 分，"
         f"校准违约概率 {pd_val:.2%}，评定为 {grade} 档，当前决策状态为{action_desc}。"
         f"{reason_suffix}"
-        f"注：上述结论完全依据策略版本 {policy_data['policy_version']} 与评分卡规则生成，不含受保护属性归因。"
+        f"注：上述结论完全依据策略版本 {policy_data['policy_version']} 与评分卡规则生成（未完成法规与公平认证），不含受保护属性归因。"
     )
     return notice, next_step

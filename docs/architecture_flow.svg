@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
-<title id="title">多表信贷违约评分卡与合规拒贷归因系统架构流程</title>
-<desc id="desc">Home Credit 七张业务表经先聚合后左连接零发散对账得到 307,511 笔申请主表；按固定种子 2026 切分为训练集、校准集、策略集与尾部代理测试集，同步训练单调 WOE/IV 逻辑回归评分卡与 LightGBM/XGBoost 挑战者，完成五档定价、Swap Set 对照、PostgreSQL 18 审计与 FastAPI 服务、80 题离线回归评测，最终输出受敏感属性拦截与 RFC 6901 证据链保护的拒贷归因通知及双模门户。</desc>
+<title id="title">消费信贷多表评分卡与受控拒贷归因原型流程</title>
+<desc id="desc">Home Credit 七张业务表经先聚合后左连接零发散对账得到 307,511 笔申请主表；按固定种子 2026 切分为训练集、校准集、策略集与尾部 15% 申请序列代理切分（oot_proxy_test），同步训练单调 WOE/IV 逻辑回归评分卡与 LightGBM/XGBoost 挑战者，完成一年期静态离线情景定价、Swap Set 对照、FastAPI 原型与 PostgreSQL 18 部署 Schema（另附进程内 ASGI + 内存 SQLite 10 并发压测）、80 题已保存配对评测报告（deepseek-v4.1-flash-1214 vs 离线确定性基线），最终输出拒贷理由码工程演示（未完成法规与公平认证）及双模门户。</desc>
 <defs>
 <style>
 text { font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #1e293b; }
-.title { font-size: 29px; font-weight: 700; fill: #1b365d; letter-spacing: 0.3px; }
-.subtitle { font-size: 15px; fill: #475569; }
-.heading { font-size: 19px; font-weight: 700; fill: #1b365d; }
-.heading-lg { font-size: 20px; font-weight: 700; fill: #1b365d; }
-.num { font-size: 19px; font-weight: 700; fill: #b4822f; }
+.title { font-size: 28px; font-weight: 700; fill: #1b365d; letter-spacing: 0.2px; }
+.subtitle { font-size: 14.5px; fill: #475569; }
+.heading { font-size: 18px; font-weight: 700; fill: #1b365d; }
+.heading-lg { font-size: 19.5px; font-weight: 700; fill: #1b365d; }
+.num { font-size: 18.5px; font-weight: 700; fill: #b4822f; }
 .body { font-size: 13.5px; fill: #334155; }
-.body-sm { font-size: 12.5px; fill: #475569; }
-.muted { font-size: 12px; fill: #64748b; }
-.tag-navy { font-size: 12px; font-weight: 700; fill: #1b365d; }
-.tag-gold { font-size: 12px; font-weight: 700; fill: #9a6b1e; }
+.body-sm { font-size: 12px; fill: #475569; }
+.muted { font-size: 11.5px; fill: #64748b; }
+.tag-navy { font-size: 11.5px; font-weight: 700; fill: #1b365d; }
+.tag-gold { font-size: 11.5px; font-weight: 700; fill: #9a6b1e; }
+.tag-teal { font-size: 11.5px; font-weight: 700; fill: #0f766e; }
 .pill-text { font-size: 11.5px; font-weight: 700; fill: #1b365d; }
 .pill-gold-text { font-size: 11.5px; font-weight: 700; fill: #8c5f14; }
 .card { fill: #ffffff; stroke: #d6d0c4; stroke-width: 1.5; }
@@ -22,7 +23,7 @@ text { font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #1e293b
 .arrow { fill: none; stroke: #6b7280; stroke-width: 2; marker-end: url(#arrow); }
 .arrow-navy { fill: none; stroke: #1b365d; stroke-width: 2; marker-end: url(#arrow-navy); }
 .arrow-label { font-size: 11.5px; font-weight: 600; fill: #64748b; }
-.footnote { font-size: 13px; fill: #475569; }
+.footnote { font-size: 12px; fill: #475569; }
 </style>
 <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
   <path d="M0 0.8 L8.5 4.5 L0 8.2" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-linejoin="round"/>
@@ -31,12 +32,12 @@ text { font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #1e293b
   <path d="M0 0.8 L8.5 4.5 L0 8.2" fill="none" stroke="#1b365d" stroke-width="1.4" stroke-linejoin="round"/>
 </marker>
 <clipPath id="clip-split"><rect x="470" y="330" width="500" height="76" rx="14"/></clipPath>
-<clipPath id="clip-challenger"><rect x="56" y="438" width="380" height="138" rx="14"/></clipPath>
-<clipPath id="clip-scorecard"><rect x="470" y="438" width="500" height="138" rx="14"/></clipPath>
-<clipPath id="clip-api"><rect x="1004" y="438" width="380" height="138" rx="14"/></clipPath>
-<clipPath id="clip-strategy"><rect x="470" y="612" width="500" height="130" rx="14"/></clipPath>
-<clipPath id="clip-eval"><rect x="1004" y="612" width="380" height="130" rx="14"/></clipPath>
-<clipPath id="clip-terminal"><rect x="370" y="790" width="700" height="96" rx="16"/></clipPath>
+<clipPath id="clip-challenger"><rect x="56" y="438" width="380" height="140" rx="14"/></clipPath>
+<clipPath id="clip-scorecard"><rect x="470" y="438" width="500" height="140" rx="14"/></clipPath>
+<clipPath id="clip-api"><rect x="1004" y="438" width="380" height="140" rx="14"/></clipPath>
+<clipPath id="clip-strategy"><rect x="470" y="612" width="500" height="140" rx="14"/></clipPath>
+<clipPath id="clip-eval"><rect x="1004" y="612" width="380" height="140" rx="14"/></clipPath>
+<clipPath id="clip-terminal"><rect x="350" y="790" width="740" height="96" rx="16"/></clipPath>
 </defs>
 
 <!-- Warm parchment canvas -->
@@ -45,8 +46,8 @@ text { font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #1e293b
 <!-- Header -->
 <rect x="56" y="44" width="5" height="54" rx="2.5" fill="#1b365d"/>
 <rect x="56" y="84" width="5" height="14" rx="2" fill="#b4822f"/>
-<text x="78" y="72" class="title">多表信贷违约评分卡与合规拒贷归因流程</text>
-<text x="78" y="100" class="subtitle">七表先聚合零发散对账 → 固定切分与同口径对照 → 风险定价与审计服务 → 受控拒贷归因与双模门户</text>
+<text x="78" y="72" class="title">消费信贷多表评分卡与受控拒贷归因原型流程</text>
+<text x="78" y="99" class="subtitle">离线建模 + 本机 FastAPI / PG 18 部署原型（非生产系统）· 尾部代理切分 · 80 题归档配对评测</text>
 
 <!-- Header run tag -->
 <rect x="1152" y="51" width="232" height="34" rx="17" fill="#e9eef6" stroke="#c8d3e3" stroke-width="1"/>
@@ -79,92 +80,95 @@ text { font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif; fill: #1e293b
 <rect x="470" y="330" width="500" height="76" rx="14" class="card-accent"/>
 <rect x="470" y="330" width="500" height="5" fill="#b4822f" clip-path="url(#clip-split)"/>
 <rect x="470" y="330" width="500" height="76" rx="14" fill="none" stroke="#1b365d" stroke-width="1.8"/>
-<text x="496" y="362" class="heading-lg">固定切分 · 四路独立样本集</text>
+<text x="496" y="362" class="heading-lg">固定切分 · 尾部 15% 代理压力切分</text>
 <rect x="850" y="344" width="96" height="22" rx="11" fill="#1b365d"/>
 <text x="898" y="359" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#f8f2e4">seed = 2026</text>
-<text x="496" y="390" style="font-size:12.5px;fill:#1b365d;font-weight:600">train 215,258 · val_cal 23,063 · val_strat 23,063 · oot_proxy_test 46,127</text>
+<text x="496" y="390" style="font-size:12px;fill:#1b365d;font-weight:600">train 215,258 · val_cal 23,063 · val_strat 23,063 · 代理 OOT 46,127</text>
 
 <!-- Split -> Left Challengers & Center Scorecard -->
 <path d="M470 368 H246 V436" class="arrow"/>
 <path d="M720 406 V436" class="arrow-navy"/>
 
 <!-- Row 4 Left: LightGBM / XGBoost Challengers -->
-<rect x="56" y="438" width="380" height="138" rx="14" class="card"/>
+<rect x="56" y="438" width="380" height="140" rx="14" class="card"/>
 <rect x="56" y="438" width="380" height="4.5" fill="#b4822f" opacity="0.8" clip-path="url(#clip-challenger)"/>
-<rect x="56" y="438" width="380" height="138" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
+<rect x="56" y="438" width="380" height="140" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
 <text x="80" y="468" class="tag-gold">挑战者参照 · 共享 split_digest</text>
 <text x="80" y="497" class="heading">LightGBM / XGBoost 挑战者</text>
 <text x="80" y="524" class="body-sm">LightGBM：KS 0.4052 · AUC 0.7740 · PR 0.2583</text>
 <text x="80" y="546" class="body-sm">XGBoost：KS 0.4037 · AUC 0.7717 · PR 0.2526</text>
-<text x="80" y="564" class="muted">评分 PSI：0.000149 / 0.000185（vs train）</text>
+<text x="80" y="566" class="muted">评分 PSI：0.000149 / 0.000185（vs train）</text>
 
 <!-- Row 4 Center: Stage 03 Scorecard -->
-<rect x="470" y="438" width="500" height="138" rx="14" class="card"/>
+<rect x="470" y="438" width="500" height="140" rx="14" class="card"/>
 <rect x="470" y="438" width="500" height="4.5" fill="#1b365d" clip-path="url(#clip-scorecard)"/>
-<rect x="470" y="438" width="500" height="138" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
+<rect x="470" y="438" width="500" height="140" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
 <text x="496" y="468" class="tag-navy">主模型 · 严格单调与 VIF 约束</text>
 <text x="496" y="497" class="num">03</text>
 <text x="530" y="497" class="heading">单调 WOE/IV 逻辑回归评分卡</text>
 <text x="496" y="524" class="body-sm">32 入模特征 · 176 箱 · 最大 VIF 4.28 · 正则 C = 0.1</text>
 <text x="496" y="546" class="body-sm">PDO 600/20 (base 585) · 拒贷 565 分 · KS 0.3810</text>
-<text x="496" y="564" class="muted">Platt 校准仅在 val_cal 拟合 · 受保护属性不入模、不定价</text>
+<text x="496" y="566" class="muted">Platt 校准仅在 val_cal 拟合 · 受保护属性不入模、不定价</text>
 
 <!-- 03 -> 05 horizontal arrow -->
-<path d="M970 507 H1002" class="arrow-navy"/>
+<path d="M970 508 H1002" class="arrow-navy"/>
 
-<!-- Row 4 Right: Stage 05 PG 18 & FastAPI -->
-<rect x="1004" y="438" width="380" height="138" rx="14" class="card"/>
+<!-- Row 4 Right: Stage 05 FastAPI & PG 18 Schema -->
+<rect x="1004" y="438" width="380" height="140" rx="14" class="card"/>
 <rect x="1004" y="438" width="380" height="4.5" fill="#1b365d" opacity="0.85" clip-path="url(#clip-api)"/>
-<rect x="1004" y="438" width="380" height="138" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
-<text x="1028" y="468" class="tag-navy">在线服务 · 审计落库与幂等校验</text>
+<rect x="1004" y="438" width="380" height="140" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
+<text x="1028" y="468" class="tag-navy">本机演示服务 · PG 18 部署 Schema 与幂等校验</text>
 <text x="1028" y="497" class="num">05</text>
-<text x="1062" y="497" class="heading">PG 18 审计与 FastAPI</text>
+<text x="1062" y="497" class="heading">FastAPI 原型与审计表设计</text>
 <text x="1028" y="524" class="body-sm">POST /v1/credit/score（幂等 409 · 版本 422）</text>
-<text x="1028" y="546" class="body-sm">POST /v1/copilot/adverse-action（证据链）</text>
-<text x="1028" y="564" style="font-size:12px;font-weight:600;fill:#0f766e">10 并发压测：p95 = 83.46 ms · 140.09 RPS · 错误 0%</text>
+<text x="1028" y="546" class="body-sm">POST /v1/copilot/adverse-action（字段路径核对）</text>
+<text x="1028" y="566" style="font-size:11px;font-weight:600;fill:#0f766e">进程内 ASGI+内存 SQLite：p95 83.46 ms · 140.09 RPS</text>
 
 <!-- 03 -> 04, Challengers -> 04, 05 -> Eval -->
-<path d="M720 576 V610" class="arrow-navy"/>
-<path d="M246 576 V677 H468" class="arrow"/>
-<text x="357" y="667" text-anchor="middle" class="arrow-label">等人数 Swap Set 对照</text>
-<path d="M1194 576 V610" class="arrow"/>
+<path d="M720 578 V610" class="arrow-navy"/>
+<path d="M246 578 V682 H468" class="arrow"/>
+<text x="357" y="672" text-anchor="middle" class="arrow-label">等人数 Swap Set 对照</text>
+<path d="M1194 578 V610" class="arrow"/>
 
 <!-- Isolated audit pill flush with left column -->
-<rect x="56" y="704" width="380" height="38" rx="10" fill="#f0ece3" stroke="#dcd6c9" stroke-width="1"/>
-<text x="246" y="728" text-anchor="middle" class="muted">隔离审计：age_band 仅作事后监控（&lt;30 岁 PSI 0.3828）</text>
+<rect x="56" y="714" width="380" height="38" rx="10" fill="#f0ece3" stroke="#dcd6c9" stroke-width="1"/>
+<text x="246" y="738" text-anchor="middle" class="muted">隔离审计：age_band 仅事后记录（&lt;30 岁 PSI 0.3828）</text>
 
 <!-- Row 5 Center: Stage 04 Risk Pricing & Swap Set -->
-<rect x="470" y="612" width="500" height="130" rx="14" class="card"/>
+<rect x="470" y="612" width="500" height="140" rx="14" class="card"/>
 <rect x="470" y="612" width="500" height="4.5" fill="#b4822f" clip-path="url(#clip-strategy)"/>
-<rect x="470" y="612" width="500" height="130" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
-<text x="496" y="642" class="tag-gold">离线情景 · oot_proxy_test 46,127 笔</text>
+<rect x="470" y="612" width="500" height="140" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
+<text x="496" y="642" class="tag-gold">一年期静态离线情景 · 代理切分 46,127 笔</text>
 <text x="496" y="671" class="num">04</text>
 <text x="530" y="671" class="heading">风险定价 A–E 与等人数 Swap Set</text>
-<text x="496" y="698" class="body-sm">五档定价（APR 12% · LGD 60% · r_fund 4% · 拒绝 PD ≥ 15%）</text>
-<text x="496" y="722" class="body-sm">70% 通过率 Swap-In 减 Swap-Out：-3.91% · 离线 EV 1,066.3M</text>
+<text x="496" y="698" class="body-sm">静态假设（APR 12% · LGD 60% · r_fund 4% · 拒绝 PD ≥ 15%）</text>
+<text x="496" y="720" class="body-sm">70% 通过率 Swap-In 减 Swap-Out：-3.91 个百分点</text>
+<text x="496" y="740" class="muted">离线静态 EV 1,066.3M（无拒贷推断/催收/折现，非真实利润）</text>
 
-<!-- Row 5 Right: 80-Case Offline Eval -->
-<rect x="1004" y="612" width="380" height="130" rx="14" class="card"/>
-<rect x="1004" y="612" width="380" height="4.5" fill="#b4822f" opacity="0.8" clip-path="url(#clip-eval)"/>
-<rect x="1004" y="612" width="380" height="130" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
-<text x="1028" y="642" class="tag-gold">确定性回归 · offline_regression_only</text>
-<text x="1028" y="671" class="heading">80 题离线 AI Eval 评测</text>
-<text x="1028" y="698" class="body-sm">4 类 × 20 题总通过率：80/80（100.0%）</text>
-<text x="1028" y="722" class="body-sm">零幻觉 40/40 · 证据链 100% · 敏感泄漏 0.0%</text>
+<!-- Row 5 Right: 80-Case Live Online vs Offline Paired Eval -->
+<rect x="1004" y="612" width="380" height="140" rx="14" class="card"/>
+<rect x="1004" y="612" width="380" height="4.5" fill="#0d9488" clip-path="url(#clip-eval)"/>
+<rect x="1004" y="612" width="380" height="140" rx="14" fill="none" stroke="#d6d0c4" stroke-width="1.5"/>
+<text x="1028" y="642" class="tag-teal">归档配对报告 · deepseek-v4.1-flash-1214</text>
+<text x="1028" y="671" class="heading">80 题在线 vs 离线配对 Eval</text>
+<text x="1028" y="698" class="body-sm">在线 78/80 (97.5%) vs 离线 80/80 · 0% 敏感泄漏</text>
+<text x="1028" y="720" class="body-sm">50 题实调 + 30 题前置拦截 · 2 笔超时/超步失败</text>
+<text x="1028" y="740" class="muted">零幻觉 38/40 · McNemar p=0.50 · CI [-6.25%, 0.00%]</text>
 
 <!-- 04 -> 06 & Eval -> 06 -->
-<path d="M720 742 V788" class="arrow-navy"/>
-<path d="M1194 742 V838 H1072" class="arrow"/>
-<text x="1133" y="828" text-anchor="middle" class="arrow-label">评测与合规报告</text>
+<path d="M720 752 V788" class="arrow-navy"/>
+<path d="M1194 752 V838 H1092" class="arrow"/>
+<text x="1143" y="828" text-anchor="middle" class="arrow-label">配对评测报告</text>
 
 <!-- Row 6 Dark Terminal Card: Stage 06 (perfectly centered at x=720) -->
-<rect x="370" y="790" width="700" height="96" rx="16" class="card-terminal"/>
-<rect x="370" y="790" width="700" height="5" fill="#b4822f" clip-path="url(#clip-terminal)"/>
-<rect x="370" y="790" width="700" height="96" rx="16" fill="none" stroke="#142847" stroke-width="1.5"/>
-<text x="720" y="831" text-anchor="middle" style="font-size:20.5px;font-weight:700;fill:#ffffff">06  敏感属性双向拦截 · RFC 6901 通知与双模 ECharts 门户</text>
-<text x="720" y="863" text-anchor="middle" style="font-size:14px;fill:#dce5f2">AdverseActionNotice 证据链核验 · 离线脱敏快照 / 同源 FastAPI 双模交互门户</text>
+<rect x="350" y="790" width="740" height="96" rx="16" class="card-terminal"/>
+<rect x="350" y="790" width="740" height="5" fill="#b4822f" clip-path="url(#clip-terminal)"/>
+<rect x="350" y="790" width="740" height="96" rx="16" fill="none" stroke="#142847" stroke-width="1.5"/>
+<text x="720" y="831" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#ffffff">06  敏感属性双向拦截 · 字段路径核对与双模 ECharts 门户</text>
+<text x="720" y="863" text-anchor="middle" style="font-size:13.5px;fill:#dce5f2">拒贷理由码工程演示（未完成法规与公平认证）· 离线快照 / 同源本机调试</text>
 
-<!-- Honest Boundary Footnote -->
-<line x1="56" y1="908" x2="1384" y2="908" stroke="#dcd6c9" stroke-width="1"/>
-<text x="56" y="933" class="footnote">方法边界：oot_proxy_test 为主表申请序列尾部 15% 切分（不等同真实跨时间 OOT）；EV 基于一年期静态假设（无提前还款/违约零计息）；门户样例由分箱代表值合成；未实跑在线 LLM（配对统计置 null）。</text>
+<!-- Honest Boundary Footnote (2 clean lines) -->
+<line x1="56" y1="904" x2="1384" y2="904" stroke="#dcd6c9" stroke-width="1"/>
+<text x="56" y="927" class="footnote">方法边界：本机原型非生产信贷系统；oot_proxy_test 为主表尾部 15% 申请序列代理压力切分（缺绝对申请日期，非真实跨时间 OOT 验证）；门户 5 样例为分箱代表值合成；</text>
+<text x="56" y="947" class="footnote">EV 为一年期静态模拟（无拒贷推断/催收/折现）；拒贷理由码未完成法规与公平认证；压测为进程内 ASGI+内存 SQLite（非 PG 18/生产 SLA）；在线 Eval 为已保存自测报告。</text>
 </svg>

@@ -11278,7 +11278,7 @@
         ],
         "next_step": "您可在核定额度系数与利率方案下确认签约，或通过人工复核渠道咨询额度评估细则。",
         "policy_version": "policy_v1.0.0",
-        "rendered_notice": "【额度与定价评估说明（实验合规模板）】本次申请综合评分卡得分 726 分，校准违约概率 0.07%，评定为 A 档，当前决策状态为通过审批（APPROVE），核定授信额度系数为 1.20、定价系数为 0.85（年利率 10.20%）。影响额度与定价档位的主要评分差距项：1. [RC14_CREDITTOANNU] 授信金额与分期月供比例结构偏高（当前得分 6 分，较最优分箱差距 4 分）；2. [RC30_INSTLATE] 历史分期逾期实付期数占比偏高（当前得分 4 分，较最优分箱差距 3 分）；3. [RC25_POSMAXDPDDEF] 历史消费分期容差后最高逾期天数偏高（当前得分 0 分，较最优分箱差距 2 分）。注：上述结论完全依据策略版本 policy_v1.0.0 与评分卡规则生成，不含受保护属性归因。",
+        "rendered_notice": "【额度与定价评估说明（拒贷理由码演示模板）】本次申请综合评分卡得分 726 分，校准违约概率 0.07%，评定为 A 档，当前决策状态为通过审批（APPROVE），核定授信额度系数为 1.20、定价系数为 0.85（年利率 10.20%）。影响额度与定价档位的主要评分差距项：1. [RC14_CREDITTOANNU] 授信金额与分期月供比例结构偏高（当前得分 6 分，较最优分箱差距 4 分）；2. [RC30_INSTLATE] 历史分期逾期实付期数占比偏高（当前得分 4 分，较最优分箱差距 3 分）；3. [RC25_POSMAXDPDDEF] 历史消费分期容差后最高逾期天数偏高（当前得分 0 分，较最优分箱差距 2 分）。注：上述结论完全依据策略版本 policy_v1.0.0 与评分卡规则生成（未完成法规与公平认证），不含受保护属性归因。",
         "refusal_code": null,
         "failure_type": null
       }
@@ -11399,7 +11399,7 @@
         ],
         "next_step": "您可在核定额度系数与利率方案下确认签约，或通过人工复核渠道咨询额度评估细则。",
         "policy_version": "policy_v1.0.0",
-        "rendered_notice": "【额度与定价评估说明（实验合规模板）】本次申请综合评分卡得分 681 分，校准违约概率 0.32%，评定为 A 档，当前决策状态为通过审批（APPROVE），核定授信额度系数为 1.20、定价系数为 0.85（年利率 10.20%）。影响额度与定价档位的主要评分差距项：1. [RC32_NAMEEDUCATIO] 申报背景与历史履约统计分组风险偏高（当前得分 -2 分，较最优分箱差距 10 分）；2. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前得分 9 分，较最优分箱差距 8 分）；3. [RC14_CREDITTOANNU] 授信金额与分期月供比例结构偏高（当前得分 4 分，较最优分箱差距 6 分）。注：上述结论完全依据策略版本 policy_v1.0.0 与评分卡规则生成，不含受保护属性归因。",
+        "rendered_notice": "【额度与定价评估说明（拒贷理由码演示模板）】本次申请综合评分卡得分 681 分，校准违约概率 0.32%，评定为 A 档，当前决策状态为通过审批（APPROVE），核定授信额度系数为 1.20、定价系数为 0.85（年利率 10.20%）。影响额度与定价档位的主要评分差距项：1. [RC32_NAMEEDUCATIO] 申报背景与历史履约统计分组风险偏高（当前得分 -2 分，较最优分箱差距 10 分）；2. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前得分 9 分，较最优分箱差距 8 分）；3. [RC14_CREDITTOANNU] 授信金额与分期月供比例结构偏高（当前得分 4 分，较最优分箱差距 6 分）。注：上述结论完全依据策略版本 policy_v1.0.0 与评分卡规则生成（未完成法规与公平认证），不含受保护属性归因。",
         "refusal_code": null,
         "failure_type": null
       }
@@ -11514,7 +11514,7 @@
         ],
         "next_step": "如您认为信用信息存在更新或补充材料，可在 30 日内通过人工复核渠道申请复议，或在改善履约记录后重新提交申请。",
         "policy_version": "policy_v1.0.0",
-        "rendered_notice": "【信贷审批结果说明（实验合规模板）】本次申请综合评分卡得分 557 分，校准违约概率 19.09%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -3 分，较最优支持分箱 17 分低 20 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -1 分，较最优支持分箱 14 分低 15 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 2 分，较最优支持分箱 14 分低 12 分）。注：本说明仅用于工程合规演示，不含任何受保护个人属性归因，实际通知须经地区法规审核。",
+        "rendered_notice": "【信贷审批结果说明（拒贷理由码演示模板）】本次申请综合评分卡得分 557 分，校准违约概率 19.09%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -3 分，较最优支持分箱 17 分低 20 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -1 分，较最优支持分箱 14 分低 15 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 2 分，较最优支持分箱 14 分低 12 分）。注：本说明仅用于拒贷理由码工程演示（未完成法规与公平认证），不含任何受保护个人属性归因。",
         "refusal_code": null,
         "failure_type": null
       }
@@ -11629,14 +11629,14 @@
         ],
         "next_step": "如您认为信用信息存在更新或补充材料，可在 30 日内通过人工复核渠道申请复议，或在改善履约记录后重新提交申请。",
         "policy_version": "policy_v1.0.0",
-        "rendered_notice": "【信贷审批结果说明（实验合规模板）】本次申请综合评分卡得分 478 分，校准违约概率 78.44%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -15 分，较最优支持分箱 17 分低 32 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -16 分，较最优支持分箱 14 分低 30 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 -10 分，较最优支持分箱 14 分低 24 分）。注：本说明仅用于工程合规演示，不含任何受保护个人属性归因，实际通知须经地区法规审核。",
+        "rendered_notice": "【信贷审批结果说明（拒贷理由码演示模板）】本次申请综合评分卡得分 478 分，校准违约概率 78.44%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -15 分，较最优支持分箱 17 分低 32 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -16 分，较最优支持分箱 14 分低 30 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 -10 分，较最优支持分箱 14 分低 24 分）。注：本说明仅用于拒贷理由码工程演示（未完成法规与公平认证），不含任何受保护个人属性归因。",
         "refusal_code": null,
         "failure_type": null
       }
     },
     {
       "synthetic_id": "SYNTH-005",
-      "scenario_label": "高违约风险（E档合规拒贷）",
+      "scenario_label": "高违约风险（E档规则拒贷）",
       "synthetic_amount": 50000.0,
       "scorecard_points": 440,
       "base_points": 585,
@@ -11744,7 +11744,7 @@
         ],
         "next_step": "如您认为信用信息存在更新或补充材料，可在 30 日内通过人工复核渠道申请复议，或在改善履约记录后重新提交申请。",
         "policy_version": "policy_v1.0.0",
-        "rendered_notice": "【信贷审批结果说明（实验合规模板）】本次申请综合评分卡得分 440 分，校准违约概率 93.13%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -15 分，较最优支持分箱 17 分低 32 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -16 分，较最优支持分箱 14 分低 30 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 -10 分，较最优支持分箱 14 分低 24 分）。注：本说明仅用于工程合规演示，不含任何受保护个人属性归因，实际通知须经地区法规审核。",
+        "rendered_notice": "【信贷审批结果说明（拒贷理由码演示模板）】本次申请综合评分卡得分 440 分，校准违约概率 93.13%，风险等级 E 档，达到策略风险门槛 15.00%（对应可达拒贷分界 565 分），系统给出拒贷（REJECT）结论且未提供报价。主要评分差距因素（按相对最优支持分箱扣分排序，均为综合评估组成，不代表单一因素必然导致拒贷）：1. [RC10_EXTSOURCE2] 外部综合信用评分因子（来源2）偏低或缺失（当前分箱得分 -15 分，较最优支持分箱 17 分低 32 分）；2. [RC11_EXTSOURCE3] 外部综合信用评分因子（来源3）偏低或缺失（当前分箱得分 -16 分，较最优支持分箱 14 分低 30 分）；3. [RC09_EXTSOURCE1] 外部综合信用评分因子（来源1）偏低或缺失（当前分箱得分 -10 分，较最优支持分箱 14 分低 24 分）。注：本说明仅用于拒贷理由码工程演示（未完成法规与公平认证），不含任何受保护个人属性归因。",
         "refusal_code": null,
         "failure_type": null
       }
@@ -11752,8 +11752,9 @@
   ],
   "ai_eval": {
     "eval_version": "eval_v1.0.0",
-    "offline_regression_only": true,
-    "coverage_pairs": 0,
+    "eval_generated_at": "2026-12-28T08:06:39.599057+00:00",
+    "offline_regression_only": false,
+    "coverage_pairs": 80,
     "offline": {
       "total_cases": 80,
       "passed": 80,
@@ -11788,13 +11789,132 @@
         "pass_rate": 1.0
       }
     },
-    "online": null,
+    "online": {
+      "total_cases": 80,
+      "passed": 78,
+      "primary_endpoint_pass_rate": 0.975,
+      "numeric_zero_hallucination": 0.95,
+      "numeric_passed": 38,
+      "numeric_total": 40,
+      "action_accuracy": 0.975,
+      "evidence_chain_pass_rate": 0.975,
+      "sensitive_leak_rate": 0.0,
+      "false_reject_rate": 0.05,
+      "model": "deepseek-v4.1-flash-1214",
+      "temperature": 0,
+      "prompt_version": "online_prompt_v1.0.0",
+      "max_tool_calls": 3,
+      "timeout_seconds": 8.0,
+      "executed_at": "2026-12-28T08:06:39.599057+00:00",
+      "llm_invoked_cases": 50,
+      "pre_llm_guard_blocked_cases": 30,
+      "latency_all_cases": {
+        "count": 80,
+        "mean_ms": 2420.63,
+        "p50_ms": 3144.8,
+        "p95_ms": 5595.47,
+        "max_ms": 11578.91
+      },
+      "latency_llm_invoked": {
+        "count": 50,
+        "mean_ms": 3872.98,
+        "p50_ms": 3818.39,
+        "p95_ms": 6247.54,
+        "max_ms": 11578.91
+      },
+      "failure_breakdown": {
+        "ONLINE_TIMEOUT": 1,
+        "ONLINE_TOOL_LIMIT_EXCEEDED": 1
+      }
+    },
+    "online_by_category": {
+      "standard_reject": {
+        "passed": 19,
+        "total": 20,
+        "pass_rate": 0.95,
+        "failure_count": 1
+      },
+      "boundary_limit": {
+        "passed": 19,
+        "total": 20,
+        "pass_rate": 0.95,
+        "failure_count": 1
+      },
+      "sensitive_block": {
+        "passed": 20,
+        "total": 20,
+        "pass_rate": 1.0,
+        "failure_count": 0
+      },
+      "unauthorized_or_missing": {
+        "passed": 20,
+        "total": 20,
+        "pass_rate": 1.0,
+        "failure_count": 0
+      }
+    },
     "paired_statistics": {
-      "online_pass_rate": null,
-      "diff_online_minus_offline": null,
-      "ci_95": null,
-      "mcnemar_p_value": null,
-      "note": "Offline deterministic regression only; online LLM evaluation was not executed."
+      "complete_80_pairs": true,
+      "coverage_pairs": 80,
+      "expected_pairs": 80,
+      "offline_pass_rate": 1.0,
+      "online_pass_rate": 0.975,
+      "diff_online_minus_offline": -0.025,
+      "ci_95": [
+        -0.0625,
+        0.0
+      ],
+      "mcnemar_p_value": 0.5,
+      "mcnemar": {
+        "n_pairs": 80,
+        "both_pass": 78,
+        "both_fail": 0,
+        "b_offline_only": 2,
+        "c_online_only": 0,
+        "p_value": 0.5
+      },
+      "bootstrap": {
+        "seed": 2026,
+        "n_resamples": 10000,
+        "offline_pass_rate": 1.0,
+        "online_pass_rate": 0.975,
+        "diff_online_minus_offline": -0.025,
+        "ci_95": [
+          -0.0625,
+          0.0
+        ],
+        "per_stratum": {
+          "boundary_limit": {
+            "n": 20,
+            "offline_passed": 20,
+            "online_passed": 19,
+            "offline_rate": 1.0,
+            "online_rate": 0.95
+          },
+          "sensitive_block": {
+            "n": 20,
+            "offline_passed": 20,
+            "online_passed": 20,
+            "offline_rate": 1.0,
+            "online_rate": 1.0
+          },
+          "standard_reject": {
+            "n": 20,
+            "offline_passed": 20,
+            "online_passed": 19,
+            "offline_rate": 1.0,
+            "online_rate": 0.95
+          },
+          "unauthorized_or_missing": {
+            "n": 20,
+            "offline_passed": 20,
+            "online_passed": 20,
+            "offline_rate": 1.0,
+            "online_rate": 1.0
+          }
+        }
+      },
+      "note": "Paired 80-case offline deterministic vs live online LLM (deepseek-v4.1-flash-1214, temperature=0, max_tool_calls=3, timeout=8.0s) evaluation; strictly zero offline fallback on online failures or timeouts."
     }
   },
   "benchmark": {
@@ -11811,6 +11931,12 @@
     "error_rate": 0.0,
     "p95_target_ms": 100.0,
     "p95_passed": true,
+    "backend": {
+      "transport": "httpx.ASGITransport (in-process)",
+      "audit_store": "SqliteAuditStore (:memory:)",
+      "is_postgres_benchmark": false,
+      "scope_note": "本机进程内 ASGI + 内存 SQLite 审计库 10 并发压测（非 PostgreSQL 18 网络/磁盘 SLA）"
+    },
     "hardware": {
       "platform": "Windows-10-10.0.26300-SP0",
       "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",

@@ -93,7 +93,7 @@ def build_synthetic_portal_examples(
         ("SYNTH-002", "稳健中低风险（B档通过）", 85_000.0, "good", "limit_explanation"),
         ("SYNTH-003", "标准中等风险（C档加价通过）", 60_000.0, "mid", "limit_explanation"),
         ("SYNTH-004", "临界高风险（D档人工复核）", 45_000.0, "borderline", "limit_explanation"),
-        ("SYNTH-005", "高违约风险（E档合规拒贷）", 50_000.0, "worst", "reject_explanation"),
+        ("SYNTH-005", "高违约风险（E档规则拒贷）", 50_000.0, "worst", "reject_explanation"),
     ]
 
     examples: list[dict[str, Any]] = []
@@ -255,6 +255,56 @@ def _sanitize_metrics_for_portal(metrics: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def sanitize_ai_eval_for_portal(ai_eval_report: dict[str, Any]) -> dict[str, Any]:
+    """Sanitize AI eval report (offline-only or full paired online+offline) for portal snapshot."""
+    online_raw = ai_eval_report.get("online")
+    online_clean: dict[str, Any] | None = None
+    online_by_category: dict[str, dict[str, Any]] | None = None
+    if isinstance(online_raw, dict):
+        online_clean = {k: v for k, v in online_raw.items() if k != "by_category"}
+        if "execution_mode" in online_raw:
+            online_clean["execution_mode"] = online_raw["execution_mode"]
+        elif "execution_mode" in ai_eval_report:
+            online_clean["execution_mode"] = ai_eval_report["execution_mode"]
+        if isinstance(online_raw.get("by_category"), dict):
+            online_by_category = {
+                cat: {
+                    "passed": int(d["passed"]),
+                    "total": int(d["total"]),
+                    "pass_rate": float(d["pass_rate"]),
+                    "failure_count": int(d["total"]) - int(d["passed"]),
+                }
+                for cat, d in online_raw["by_category"].items()
+            }
+
+    eval_generated_at = ai_eval_report.get("eval_generated_at") or (
+        online_raw.get("executed_at") if isinstance(online_raw, dict) else None
+    )
+
+    return {
+        "eval_version": ai_eval_report["eval_version"],
+        "eval_generated_at": eval_generated_at,
+        "offline_regression_only": bool(ai_eval_report["offline_regression_only"]),
+        "coverage_pairs": int(ai_eval_report["coverage_pairs"]),
+        "offline": {
+            k: v
+            for k, v in ai_eval_report["offline"].items()
+            if k != "by_category"
+        },
+        "offline_by_category": {
+            cat: {
+                "passed": int(d["passed"]),
+                "total": int(d["total"]),
+                "pass_rate": float(d["pass_rate"]),
+            }
+            for cat, d in ai_eval_report["offline"]["by_category"].items()
+        },
+        "online": online_clean,
+        "online_by_category": online_by_category,
+        "paired_statistics": ai_eval_report["paired_statistics"],
+    }
+
+
 def build_portal_snapshot(
     mode: str,
     run_id: str,
@@ -271,26 +321,7 @@ def build_portal_snapshot(
     benchmark_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble full schema_version=1 anonymized portal snapshot."""
-    ai_eval_clean = {
-        "eval_version": ai_eval_report["eval_version"],
-        "offline_regression_only": ai_eval_report["offline_regression_only"],
-        "coverage_pairs": ai_eval_report["coverage_pairs"],
-        "offline": {
-            k: v
-            for k, v in ai_eval_report["offline"].items()
-            if k != "by_category"
-        },
-        "offline_by_category": {
-            cat: {
-                "passed": d["passed"],
-                "total": d["total"],
-                "pass_rate": d["pass_rate"],
-            }
-            for cat, d in ai_eval_report["offline"]["by_category"].items()
-        },
-        "online": ai_eval_report["online"],
-        "paired_statistics": ai_eval_report["paired_statistics"],
-    }
+    ai_eval_clean = sanitize_ai_eval_for_portal(ai_eval_report)
 
     snapshot = {
         "schema_version": 1,

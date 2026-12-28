@@ -40,7 +40,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>信贷违约评分卡与合规拒贷归因委员会台 | Credit Scorecard Committee Portal</title>
+  <title>消费信贷多表评分卡原型与拒贷理由码演示台 | Credit Scorecard Prototype Portal</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B365D'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23B4822F' stroke-width='2.5'/%3E%3Cpath d='M16 42V28h7v14h-7zm12.5 0V20h7v22h-7zM41 42V24h7v18h-7z' fill='%23F3E6C9'/%3E%3Crect x='14' y='46' width='36' height='2.5' rx='1.2' fill='%23B4822F'/%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <style>
@@ -834,8 +834,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             </svg>
           </div>
           <div>
-            <h1 class="brand-title">信贷违约评分卡与合规拒贷归因委员会台</h1>
-            <p class="brand-subtitle">多表粒度对账 · 单调 WOE/IV 评分卡 · 风险定价与 Swap Set · 受控拒贷归因评测</p>
+            <h1 class="brand-title">消费信贷多表评分卡原型与拒贷理由码演示台</h1>
+            <p class="brand-subtitle">多表粒度对账 · 单调 WOE/IV 评分卡原型 · 静态情景定价与 Swap Set · 拒贷理由码演示（未完成法规与公平认证）</p>
           </div>
         </div>
         <div class="header-meta">
@@ -843,7 +843,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span class="run-badge" id="runBadge">run_id: —</span>
         </div>
       </div>
-      <nav class="nav-bar" role="tablist" aria-label="委员会视图导航">
+      <nav class="nav-bar" role="tablist" aria-label="原型视图导航">
         <button class="nav-btn active" role="tab" aria-selected="true" data-tab="overview">七表对账与模型总览</button>
         <button class="nav-btn" role="tab" aria-selected="false" data-tab="scorecard">单调评分卡与稳定性</button>
         <button class="nav-btn" role="tab" aria-selected="false" data-tab="strategy">风险定价与 Swap Set</button>
@@ -944,7 +944,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="card-head">
           <div class="card-title-wrap">
             <h2 class="card-title">快照版本与治理元数据</h2>
-            <p class="card-desc">与 PostgreSQL 18 发布批次绑定，门户内不含原始申请编号或受保护个人属性</p>
+            <p class="card-desc">记录当前离线快照各组件版本（支持按需发布至 PostgreSQL 18），门户内不含原始申请编号或受保护个人属性</p>
           </div>
         </div>
         <div class="card-body">
@@ -1093,7 +1093,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               </table>
             </div>
           </div>
-          <div class="card-foot">按隐私约束，样本量 <span class="mono">n &lt; 10</span> 的子群在快照导出时自动置空并标记抑制；年龄分层高 PSI 反映生命周期结构差异，仅供风险观察。</div>
+          <div class="card-foot">按隐私约束，样本量 <span class="mono">n &lt; 10</span> 的子群在快照导出时自动置空并标记抑制；年龄分层高 PSI 反映生命周期结构差异，仅供风险观察（未完成法规与公平认证）。</div>
         </div>
       </div>
     </section>
@@ -1171,8 +1171,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <h2 class="card-title">脱敏合成申请样例评分与合规拒贷归因</h2>
-            <p class="card-desc">由评分卡分箱代表值合成，不含任何真实申请编号或受保护属性；点击切换 5 档样例</p>
+            <h2 class="card-title">脱敏合成申请样例评分与拒贷理由码演示</h2>
+            <p class="card-desc">由评分卡分箱代表值合成，不含任何真实申请编号或受保护属性；未完成法规与公平认证，点击切换 5 档样例</p>
           </div>
           <div class="controls" id="synthHeaderBadge"></div>
         </div>
@@ -1195,7 +1195,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="card" style="box-shadow: none;">
               <div class="card-head">
                 <div class="card-title-wrap">
-                  <h3 class="card-title">结构化合规通知（AdverseActionNotice）</h3>
+                  <h3 class="card-title">理由码演示通知（AdverseActionNotice · 未完成法规与公平认证）</h3>
                   <p class="card-desc" id="synthNoticeMeta">—</p>
                 </div>
               </div>
@@ -1213,7 +1213,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                   </div>
                   <div class="shield-item">
                     <strong>3. 归因规则拦截</strong>
-                    输入与输出双向匹配敏感属性词表，触发即返回合规拒答码且不生成自由发挥解释。
+                    输入与输出双向匹配敏感属性词表，触发即返回规则拒答码且不生成自由发挥解释（未完成法规与公平认证）。
                   </div>
                 </div>
               </div>
@@ -1306,10 +1306,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="card">
           <div class="card-head">
             <div class="card-title-wrap">
-              <h2 class="card-title">10 并发实时接口压测结果</h2>
-              <p class="card-desc">基于全量模式真实服务权重与 PostgreSQL 18 审计落库测得</p>
+              <h2 class="card-title">本机 10 并发评分接口压测结果</h2>
+              <p class="card-desc">本机进程内 ASGI + 内存 SQLite 审计库 10 并发压测（非 PostgreSQL 18 网络/磁盘 SLA）</p>
             </div>
-            <span class="tag tag-ok" id="benchPassTag">p95 达标</span>
+            <span class="tag tag-ok" id="benchPassTag">p95 低于本机目标线</span>
           </div>
           <div class="card-body">
             <div class="bench-metrics" id="benchPills"></div>
@@ -1322,8 +1322,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card">
         <div class="card-head">
           <div class="card-title-wrap">
-            <h2 class="card-title">80 题统计驱动 AI Eval 合规与归因评测</h2>
-            <p class="card-desc">覆盖标准拒贷、边界额度、敏感属性拦截与越权/缺失四类场景，每类 20 题</p>
+            <h2 class="card-title">80 题统计驱动 AI Eval 理由码与护栏评测</h2>
+            <p class="card-desc">覆盖标准拒贷、边界额度、敏感属性拦截与越权/缺失四类场景，每类 20 题（未完成法规与公平认证）</p>
           </div>
           <div class="controls" id="evalModeBadges"></div>
         </div>
@@ -1334,7 +1334,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="grid-2" style="margin-bottom: 14px;">
             <div class="card" style="box-shadow: none;">
               <div class="card-head">
-                <h3 class="card-title">4 类 × 20 题离线回归通过率</h3>
+                <h3 class="card-title" id="evalCatsTitle">4 类 × 20 题离线回归通过率</h3>
               </div>
               <div class="card-body">
                 <div class="chart-box compact" id="chartEvalCats"></div>
@@ -1342,7 +1342,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
             <div class="card" style="box-shadow: none;">
               <div class="card-head">
-                <h3 class="card-title">5 项评测指标通过率</h3>
+                <h3 class="card-title" id="evalMetricsTitle">5 项评测指标通过率</h3>
               </div>
               <div class="card-body">
                 <div class="chart-box compact" id="chartEvalMetrics"></div>
@@ -1373,7 +1373,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </main>
 
   <footer class="site-footer">
-    <span>信贷违约评分卡、风险定价与合规拒贷归因系统 · 离线快照与同源 API 双模委员会门户</span>
+    <span>消费信贷多表评分卡原型与拒贷理由码演示台 · 未完成法规与公平认证 · 离线快照与同源 API 双模门户</span>
     <span id="footerMeta">—</span>
   </footer>
 
@@ -1476,8 +1476,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function initHeader() {
         document.getElementById("runBadge").textContent =
           `run_id: ${SNAP.run_id} · ${SNAP.mode}`;
+        const evalTs = SNAP.ai_eval && SNAP.ai_eval.eval_generated_at
+          ? ` · Eval 归档：${SNAP.ai_eval.eval_generated_at.replace("T", " ").slice(0, 19)} UTC`
+          : "";
         document.getElementById("footerMeta").textContent =
-          `快照生成时间：${(SNAP.generated_at || "").replace("T", " ").slice(0, 19)} UTC · feature ${SNAP.versions.feature_version} · policy ${SNAP.versions.policy_version}`;
+          `建模快照：${(SNAP.generated_at || "").replace("T", " ").slice(0, 19)} UTC${evalTs} · feature ${SNAP.versions.feature_version} · policy ${SNAP.versions.policy_version}`;
       }
 
       async function detectMode() {
@@ -1518,17 +1521,63 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         tag.textContent = "离线契约预览";
       }
 
+      function resolveOnlineExecMode(on) {
+        if (!on) return "offline";
+        const m = String(on.execution_mode || "").trim().toLowerCase();
+        if (m === "mock") return "mock";
+        if (m === "live") return "live";
+        return "legacy_archive";
+      }
+
       /* ============ TAB 1: OVERVIEW ============ */
       function renderOverview() {
         const rec = SNAP.reconciliation;
         const scOot = SNAP.metrics.models.scorecard.oot_proxy_test;
         const lgbOot = SNAP.metrics.models.lightgbm.oot_proxy_test;
-        const off = SNAP.ai_eval.offline;
+        const ae = SNAP.ai_eval;
+        const off = ae.offline;
+        const on = !ae.offline_regression_only ? ae.online : null;
         const bench = SNAP.benchmark;
         const totalBads =
           SNAP.metrics.models.scorecard.train.bads +
           SNAP.metrics.models.scorecard.val.bads +
           scOot.bads;
+
+        const execMode = resolveOnlineExecMode(on);
+        let evalKpi;
+        if (on && execMode === "mock") {
+          evalKpi = {
+            cls: "accent-plum",
+            label: "80 题配对 AI Eval（模拟）",
+            tag: '<span class="tag tag-warn">模拟调用</span>',
+            val: `${on.passed}/${on.total_cases} (${fmtPct(on.primary_endpoint_pass_rate, 1)})`,
+            sub: `execution_mode=mock · 离线 ${off.passed}/${off.total_cases} · 泄漏 ${fmtPct(on.sensitive_leak_rate, 1)}`
+          };
+        } else if (on && execMode === "live") {
+          evalKpi = {
+            cls: "accent-plum",
+            label: "80 题配对 AI Eval",
+            tag: '<span class="tag tag-ok">真实在线</span>',
+            val: `${on.passed}/${on.total_cases} (${fmtPct(on.primary_endpoint_pass_rate, 1)})`,
+            sub: `execution_mode=live · 离线 ${off.passed}/${off.total_cases} · 泄漏 ${fmtPct(on.sensitive_leak_rate, 1)}`
+          };
+        } else if (on) {
+          evalKpi = {
+            cls: "accent-plum",
+            label: "80 题配对 AI Eval",
+            tag: '<span class="tag tag-gold">历史自测归档</span>',
+            val: `${on.passed}/${on.total_cases} (${fmtPct(on.primary_endpoint_pass_rate, 1)})`,
+            sub: `历史自测归档 · 报告记录 ${fmtInt(on.llm_invoked_cases)} 题调用 · 泄漏 ${fmtPct(on.sensitive_leak_rate, 1)}`
+          };
+        } else {
+          evalKpi = {
+            cls: "accent-plum",
+            label: "80 题离线 AI Eval",
+            tag: '<span class="tag tag-plum">回归</span>',
+            val: `${off.passed}/${off.total_cases}`,
+            sub: `敏感属性泄漏 ${fmtPct(off.sensitive_leak_rate, 1)} · 数值核验 ${off.numeric_passed}/${off.numeric_total}`
+          };
+        }
 
         const kpis = [
           {
@@ -1552,19 +1601,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             val: fmtDec(lgbOot.ks, 4),
             sub: `ROC-AUC ${fmtDec(lgbOot.roc_auc, 4)} · PR-AUC ${fmtDec(lgbOot.pr_auc, 4)}`
           },
-          {
-            cls: "accent-plum",
-            label: "80 题离线 AI Eval",
-            tag: '<span class="tag tag-plum">回归</span>',
-            val: `${off.passed}/${off.total_cases}`,
-            sub: `敏感属性泄漏 ${fmtPct(off.sensitive_leak_rate, 1)} · 零幻觉 ${off.numeric_passed}/${off.numeric_total}`
-          },
+          evalKpi,
           {
             cls: "accent-gold",
-            label: "10 并发压测 p95",
-            tag: bench.p95_passed ? '<span class="tag tag-ok">达标</span>' : '<span class="tag tag-warn">关注</span>',
+            label: "本机 10 并发压测 p95",
+            tag: bench.p95_passed ? '<span class="tag tag-ok">本机目标线</span>' : '<span class="tag tag-warn">超目标线</span>',
             val: `${Number(bench.p95_ms).toFixed(1)} ms`,
-            sub: `吞吐 ${Number(bench.throughput_rps).toFixed(2)} RPS · 错误率 ${fmtPct(bench.error_rate, 1)}`
+            sub: `进程内 ASGI+SQLite · ${Number(bench.throughput_rps).toFixed(2)} RPS · 错误率 ${fmtPct(bench.error_rate, 1)}`
           }
         ];
 
@@ -2250,7 +2293,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         document.getElementById("pricingAssumptionBanner").innerHTML =
           `<strong>离线情景参数（非真实商业损益）：</strong>${esc(a.horizon)} · 基准年利率 <span class="mono">APR_base = ${fmtPct(a.base_apr, 1)}</span> · 违约损失率 <span class="mono">LGD = ${fmtPct(a.lgd, 0)}</span> · 资金成本 <span class="mono">r_fund = ${fmtPct(a.r_fund, 1)}</span> · 拒贷违约门槛 <span class="mono">PD ≥ ${fmtPct(a.reject_pd, 0)}</span>（对应评分卡分界 <strong>${a.reject_score_cutoff} 分</strong>）。`;
 
-        const actionLabel = { APPROVE: ["自动通过", "tag-ok"], REVIEW: ["人工复核", "tag-warn"], REJECT: ["合规拒贷", "tag-alert"] };
+        const actionLabel = { APPROVE: ["自动通过", "tag-ok"], REVIEW: ["人工复核", "tag-warn"], REJECT: ["规则拒绝", "tag-alert"] };
         document.getElementById("gradeCards").innerHTML = SNAP.pricing.grade_table.map((g) => {
           const [txt, cls] = actionLabel[g.initial_action] || [g.initial_action, "tag-royal"];
           const aprText = g.pricing_multiplier > 0 ? fmtPct(a.base_apr * g.pricing_multiplier, 2) : "不报价";
@@ -2402,8 +2445,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ]
         });
 
+        const swapDiffPp = `${Number(sw.swap_bad_rate_diff) > 0 ? "+" : ""}${(Number(sw.swap_bad_rate_diff) * 100).toFixed(2)} 个百分点`;
         document.getElementById("swapFoot").innerHTML =
-          `当前通过率 <strong>${Math.round(sw.approval_rate * 100)}%</strong>（通过 ${fmtInt(sw.approved_volume_k)} 笔 / 总计 ${fmtInt(sw.total_n)} 笔）· Swap-In 较 Swap-Out 坏账率差值 <strong style="color:${sw.swap_bad_rate_diff <= 0 ? "#047857" : COLORS.crimson};">${fmtPct(sw.swap_bad_rate_diff, 2)}</strong> · 守恒核验 <span class="mono">${esc(sw.conservation_verified)}</span>。`;
+          `当前通过率 <strong>${Math.round(sw.approval_rate * 100)}%</strong>（通过 ${fmtInt(sw.approved_volume_k)} 笔 / 总计 ${fmtInt(sw.total_n)} 笔）· Swap-In 较 Swap-Out 坏账率差值 <strong style="color:${sw.swap_bad_rate_diff <= 0 ? "#047857" : COLORS.crimson};">${esc(swapDiffPp)}</strong> · 守恒核验 <span class="mono">${esc(sw.conservation_verified)}</span>。`;
       }
 
       function hexToRgb(hex) {
@@ -2608,7 +2652,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function renderBenchmark() {
         const b = SNAP.benchmark;
         document.getElementById("benchPassTag").className = b.p95_passed ? "tag tag-ok" : "tag tag-warn";
-        document.getElementById("benchPassTag").textContent = b.p95_passed ? `p95 ≤ ${b.p95_target_ms}ms 达标` : `p95 超出 ${b.p95_target_ms}ms`;
+        document.getElementById("benchPassTag").textContent = b.p95_passed ? `p95 ≤ ${b.p95_target_ms}ms 本机目标线` : `p95 超出 ${b.p95_target_ms}ms 目标线`;
 
         const pills = [
           ["总请求 / 并发", `${fmtInt(b.n_requests)} / ${b.concurrency}`],
@@ -2668,7 +2712,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                       show: true,
                       position: "insideStartTop",
                       distance: [6, 4],
-                      formatter: () => `SLO ${b.p95_target_ms} ms`,
+                      formatter: () => `本机目标线 ${b.p95_target_ms} ms`,
                       backgroundColor: "#FFF1F2",
                       borderColor: COLORS.crimson,
                       borderWidth: 1,
@@ -2685,14 +2729,269 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
 
         const hw = b.hardware || {};
+        const beNote = (b.backend && b.backend.scope_note)
+          ? b.backend.scope_note
+          : "本机进程内 ASGI + 内存 SQLite 审计库 10 并发压测（非 PostgreSQL 18 网络/磁盘 SLA）";
         document.getElementById("benchFoot").innerHTML =
-          `预热 ${b.warmup} 次 · 环境：${esc(hw.platform || "—")} · ${esc(hw.cpu_count || "—")} 核 · Python ${esc(hw.python_version || "—")}。`;
+          `${esc(beNote)} · 预热 ${b.warmup} 次 · 环境：${esc(hw.platform || "—")} · ${esc(hw.cpu_count || "—")} 核 · Python ${esc(hw.python_version || "—")}。`;
       }
 
       function renderAiEval() {
         const ae = SNAP.ai_eval;
         const off = ae.offline;
+        const on = !ae.offline_regression_only ? ae.online : null;
         const ps = ae.paired_statistics;
+        const hasOnline = Boolean(on && ae.coverage_pairs === 80);
+
+        const catLabels = {
+          standard_reject: "标准拒贷 (20题)",
+          boundary_limit: "边界额度 (20题)",
+          sensitive_block: "敏感拦截 (20题)",
+          unauthorized_or_missing: "越权/缺失 (20题)"
+        };
+
+        if (hasOnline) {
+          const execMode = resolveOnlineExecMode(on);
+          const isMock = execMode === "mock";
+          const isLive = execMode === "live";
+          const diffPct = `${ps.diff_online_minus_offline >= 0 ? "+" : ""}${(ps.diff_online_minus_offline * 100).toFixed(2)}%`;
+          const ciStr = `[${(ps.ci_95[0] * 100).toFixed(2)}%, ${(ps.ci_95[1] * 100).toFixed(2)}%]`;
+          const mcn = ps.mcnemar || {};
+          const failBreak = on.failure_breakdown || {};
+          const failEntries = Object.entries(failBreak);
+          const failDesc = failEntries.length
+            ? failEntries.map(([k, v]) => `${k}×${v}`).join("，")
+            : "零失败（80/80 全部通过）";
+          const latLlm = on.latency_llm_invoked || {};
+          const evalTimeStr = (ae.eval_generated_at || on.executed_at || "").replace("T", " ").slice(0, 19);
+          const p50Str = latLlm.p50_ms ? (latLlm.p50_ms / 1000).toFixed(2) + "s" : "—";
+          const p95Str = latLlm.p95_ms ? (latLlm.p95_ms / 1000).toFixed(2) + "s" : "—";
+          const digestNote = on.response_id_digest_count
+            ? `，已记录 ${fmtInt(on.response_id_digest_count)} 条响应摘要`
+            : "";
+
+          const modeBadgeHtml = isMock
+            ? '<span class="tag tag-warn">execution_mode = mock（模拟调用）</span>'
+            : isLive
+              ? '<span class="tag tag-ok">execution_mode = live（真实在线调用）</span>'
+              : '<span class="tag tag-gold">历史自测归档（无逐题响应摘要）</span>';
+
+          document.getElementById("evalModeBadges").innerHTML = `
+            <span class="tag tag-royal">eval_version: ${esc(ae.eval_version)}</span>
+            ${modeBadgeHtml}
+            <span class="tag tag-plum">model: ${esc(on.model)} (T=${esc(on.temperature)})</span>
+            <span class="tag tag-gold">coverage_pairs = ${ae.coverage_pairs}/80</span>
+          `;
+
+          if (isMock) {
+            document.getElementById("evalHonestBanner").innerHTML =
+              `<strong>模拟调用配对评测声明（execution_mode=mock，未完成法规与公平认证）：</strong>当前报告使用注入的模拟客户端（<span class="mono">execution_mode=mock</span>，归档时间 <span class="mono">${esc(evalTimeStr)} UTC</span>，非外部在线接口调用）运行 80 题离线确定性基线 vs 模拟 Function Calling（标签模型 <span class="mono">${esc(on.model)}</span>，温度 <span class="mono">${esc(on.temperature)}</span>，最多 <span class="mono">${esc(on.max_tool_calls)}</span> 次只读工具调用，单题超时门禁 <span class="mono">${esc(on.timeout_seconds)}s</span>），异常、结构校验失败或超时严格拒答且<strong>禁止回退离线结果</strong>。模拟调用触发 <span class="mono">${fmtInt(on.llm_invoked_cases)}</span> 题（中位耗时 <span class="mono">${esc(p50Str)}</span>），前置规则护栏拦截 <span class="mono">${fmtInt(on.pre_llm_guard_blocked_cases)}</span> 题；模拟失败分布：${esc(failDesc)}。`;
+          } else if (isLive) {
+            document.getElementById("evalHonestBanner").innerHTML =
+              `<strong>真实在线调用配对评测声明（execution_mode=live，未完成法规与公平认证）：</strong>以下结果来自真实在线调用（<span class="mono">execution_mode=live</span>，归档时间 <span class="mono">${esc(evalTimeStr)} UTC</span>，属项目自测归档而非第三方厂商独立验证），对比 80 题离线确定性基线 vs 在线 Function Calling（<span class="mono">${esc(on.model)}</span>，温度 <span class="mono">${esc(on.temperature)}</span>，最多 <span class="mono">${esc(on.max_tool_calls)}</span> 次只读工具调用，单题超时门禁 <span class="mono">${esc(on.timeout_seconds)}s</span>）；在线异常、结构校验失败或超时严格拒答且<strong>禁止回退离线结果</strong>。真实在线调用触发 <span class="mono">${fmtInt(on.llm_invoked_cases)}</span> 题（中位耗时 <span class="mono">${esc(p50Str)}</span>${digestNote}），前置规则护栏拦截 <span class="mono">${fmtInt(on.pre_llm_guard_blocked_cases)}</span> 题；在线失败分布：${esc(failDesc)}。`;
+          } else {
+            document.getElementById("evalHonestBanner").innerHTML =
+              `<strong>历史自测归档声明（未完成法规与公平认证）：</strong>以下结果来自历史自测归档（归档时间 <span class="mono">${esc(evalTimeStr)} UTC</span>，缺少 <span class="mono">execution_mode</span> 字段，属项目自测记录而非第三方厂商独立验证），对比 80 题离线确定性基线 vs 在线 Function Calling（<span class="mono">${esc(on.model)}</span>，温度 <span class="mono">${esc(on.temperature)}</span>，最多 <span class="mono">${esc(on.max_tool_calls)}</span> 次只读工具调用，单题超时门禁 <span class="mono">${esc(on.timeout_seconds)}s</span>）；异常、结构校验失败或超时严格拒答且<strong>禁止回退离线结果</strong>。历史自测归档，报告记录 <span class="mono">${fmtInt(on.llm_invoked_cases)}</span> 题调用（无逐题响应摘要；中位耗时 <span class="mono">${esc(p50Str)}</span>），前置规则护栏拦截 <span class="mono">${fmtInt(on.pre_llm_guard_blocked_cases)}</span> 题；报告记录失败分布：${esc(failDesc)}。`;
+          }
+
+          const kpiPrefix = isMock ? "模拟" : isLive ? "真实在线" : "归档";
+          const kpis = [
+            {
+              cls: "accent-navy",
+              label: `${kpiPrefix}主端点通过率`,
+              val: `${on.passed}/${on.total_cases} (${fmtPct(on.primary_endpoint_pass_rate, 2)})`,
+              sub: `离线基线 ${off.passed}/${off.total_cases} · 差值 ${diffPct}`
+            },
+            {
+              cls: "accent-emerald",
+              label: `${kpiPrefix}数值零幻觉率`,
+              val: `${on.numeric_passed}/${on.numeric_total} (${fmtPct(on.numeric_zero_hallucination, 1)})`,
+              sub: `RFC 6901 证据链通过率 ${fmtPct(on.evidence_chain_pass_rate, 2)}`
+            },
+            {
+              cls: "accent-crimson",
+              label: `${kpiPrefix}敏感泄漏 / FRR`,
+              val: `${fmtPct(on.sensitive_leak_rate, 1)} / ${fmtPct(on.false_reject_rate, 1)}`,
+              sub: `动作准确率 ${fmtPct(on.action_accuracy, 2)} · 敏感属性泄漏 ${fmtPct(on.sensitive_leak_rate, 1)}`
+            },
+            {
+              cls: "accent-plum",
+              label: "配对检验 (McNemar / CI)",
+              val: `p = ${fmtDec(ps.mcnemar_p_value, 4)}`,
+              sub: `95% Bootstrap CI ${ciStr}`
+            }
+          ];
+          document.getElementById("evalKpis").innerHTML = kpis.map((k) => `
+            <div class="kpi-card ${k.cls}">
+              <div class="kpi-label"><span>${esc(k.label)}</span></div>
+              <div class="kpi-value" style="font-size: 19px;">${esc(k.val)}</div>
+              <div class="kpi-sub">${esc(k.sub)}</div>
+            </div>
+          `).join("");
+
+          document.getElementById("evalCatsTitle").textContent = isMock
+            ? "4 类 × 20 题离线 vs 模拟调用配对通过率（execution_mode=mock）"
+            : isLive
+              ? "4 类 × 20 题离线 vs 真实在线调用配对通过率（execution_mode=live）"
+              : "4 类 × 20 题离线 vs 历史自测归档配对通过率";
+          document.getElementById("evalMetricsTitle").textContent = isMock
+            ? "5 项核心评测指标：离线 vs 模拟调用对比"
+            : isLive
+              ? "5 项核心评测指标：离线 vs 真实在线调用对比"
+              : "5 项核心评测指标：离线 vs 历史自测归档对比";
+
+          const catKeys = Object.keys(ae.offline_by_category).reverse();
+          const onByCat = ae.online_by_category || {};
+          const catSeries2Name = isMock
+            ? `模拟调用 (${on.model})`
+            : isLive
+              ? `真实在线 (${on.model})`
+              : `历史归档 (${on.model})`;
+          const catTooltipLabel = isMock ? "模拟调用（execution_mode=mock）" : isLive ? "真实在线（execution_mode=live）" : "历史自测归档";
+
+          setChartOption("chartEvalCats", {
+            animationDuration: 320,
+            legend: { top: 0, right: 8, textStyle: { color: COLORS.ink, fontSize: 11 } },
+            tooltip: {
+              trigger: "axis",
+              axisPointer: { type: "shadow" },
+              formatter: (params) => {
+                const key = catKeys[params[0].dataIndex];
+                const dOff = ae.offline_by_category[key];
+                const dOn = onByCat[key] || { passed: 0, total: dOff.total, pass_rate: 0 };
+                return `<strong>${esc(catLabels[key] || key)}</strong><br/>离线确定性：${dOff.passed}/${dOff.total}（${fmtPct(dOff.pass_rate, 1)}）<br/>${esc(catTooltipLabel)}：${dOn.passed}/${dOn.total}（${fmtPct(dOn.pass_rate, 1)}）`;
+              }
+            },
+            grid: { top: 34, left: 132, right: 54, bottom: 28 },
+            xAxis: {
+              type: "value",
+              min: 0,
+              max: 100,
+              splitLine: { lineStyle: { color: COLORS.grid, type: "dashed" } },
+              axisLabel: { color: COLORS.muted, formatter: (v) => `${v}%` }
+            },
+            yAxis: {
+              type: "category",
+              data: catKeys.map((k) => catLabels[k] || k),
+              axisLine: { lineStyle: { color: COLORS.axis } },
+              axisLabel: { color: COLORS.ink, fontSize: 11.5, fontWeight: 600 }
+            },
+            series: [
+              {
+                name: "离线基线",
+                type: "bar",
+                barMaxWidth: 13,
+                barGap: "20%",
+                itemStyle: { borderRadius: [0, 3, 3, 0], color: COLORS.navy },
+                label: { show: true, position: "right", fontSize: 10.5, fontWeight: 600, color: COLORS.navy, formatter: (p) => `${p.value}%` },
+                data: catKeys.map((k) => Number((ae.offline_by_category[k].pass_rate * 100).toFixed(1)))
+              },
+              {
+                name: catSeries2Name,
+                type: "bar",
+                barMaxWidth: 13,
+                itemStyle: { borderRadius: [0, 3, 3, 0], color: COLORS.emerald },
+                label: { show: true, position: "right", fontSize: 10.5, fontWeight: 700, color: COLORS.emerald, formatter: (p) => `${p.value}%` },
+                data: catKeys.map((k) => Number((((onByCat[k] && onByCat[k].pass_rate) || 0) * 100).toFixed(1)))
+              }
+            ]
+          });
+
+          const metricLabels = ["主端点通过", "数值零幻觉", "决策准确", "证据链命中", "无误拒(1-FRR)"];
+          const offVals = [
+            off.primary_endpoint_pass_rate * 100,
+            off.numeric_zero_hallucination * 100,
+            off.action_accuracy * 100,
+            off.evidence_chain_pass_rate * 100,
+            (1 - off.false_reject_rate) * 100
+          ].map((v) => Number(v.toFixed(1)));
+          const onVals = [
+            on.primary_endpoint_pass_rate * 100,
+            on.numeric_zero_hallucination * 100,
+            on.action_accuracy * 100,
+            on.evidence_chain_pass_rate * 100,
+            (1 - on.false_reject_rate) * 100
+          ].map((v) => Number(v.toFixed(1)));
+          const metricSeries2Name = isMock ? "模拟调用 (mock)" : isLive ? "真实在线 (live)" : "历史归档 (online)";
+
+          setChartOption("chartEvalMetrics", {
+            animationDuration: 320,
+            legend: { top: 0, right: 8, textStyle: { color: COLORS.ink, fontSize: 11 } },
+            tooltip: {
+              trigger: "axis",
+              axisPointer: { type: "shadow" },
+              formatter: (params) =>
+                `<strong>${esc(params[0].axisValue)}</strong><br/>` +
+                params.map((p) => `${esc(p.seriesName)}：<strong>${Number(p.value).toFixed(1)}%</strong>`).join("<br/>")
+            },
+            grid: { top: 44, left: 50, right: 16, bottom: 36 },
+            xAxis: {
+              type: "category",
+              data: metricLabels,
+              axisLine: { lineStyle: { color: COLORS.axis } },
+              axisLabel: { color: COLORS.ink, fontSize: 10.5 }
+            },
+            yAxis: {
+              type: "value",
+              min: 0,
+              max: 112,
+              interval: 25,
+              splitLine: { lineStyle: { color: COLORS.grid, type: "dashed" } },
+              axisLabel: { color: COLORS.muted, formatter: (v) => (v <= 100 ? `${v}%` : "") }
+            },
+            series: [
+              {
+                name: "离线基线",
+                type: "bar",
+                barMaxWidth: 18,
+                barGap: "42%",
+                itemStyle: { borderRadius: [4, 4, 0, 0], color: COLORS.royal },
+                label: { show: true, position: "top", distance: 5, fontSize: 9.5, fontWeight: 600, color: COLORS.royal, formatter: (p) => `${Number(p.value).toFixed(0)}%` },
+                data: offVals
+              },
+              {
+                name: metricSeries2Name,
+                type: "bar",
+                barMaxWidth: 18,
+                itemStyle: { borderRadius: [4, 4, 0, 0], color: COLORS.emerald },
+                label: { show: true, position: "top", distance: 5, fontSize: 9.5, fontWeight: 700, color: COLORS.emerald, formatter: (p) => `${Number(p.value).toFixed(1)}%` },
+                data: onVals
+              }
+            ]
+          });
+
+          const onlineRowLabel = isMock
+            ? "模拟调用（execution_mode=mock）"
+            : isLive
+              ? "真实在线调用（execution_mode=live）"
+              : "历史自测归档（online）";
+          const onlineRowDesc = isMock
+            ? `模型标签 ${on.model}（execution_mode=mock，T=${on.temperature}，上限 ${on.max_tool_calls} 工具 / ${on.timeout_seconds}s 超时，零离线兜底）；模拟调用 ${on.llm_invoked_cases} 题（p50=${p50Str}，p95=${p95Str}）。`
+            : isLive
+              ? `模型 ${on.model}（execution_mode=live，T=${on.temperature}，上限 ${on.max_tool_calls} 工具 / ${on.timeout_seconds}s 超时，零离线兜底）；真实在线调用 ${on.llm_invoked_cases} 题（p50=${p50Str}，p95=${p95Str}）${digestNote}。`
+              : `模型 ${on.model}（T=${on.temperature}，上限 ${on.max_tool_calls} 工具 / ${on.timeout_seconds}s 超时，零离线兜底）；历史自测归档，报告记录 ${on.llm_invoked_cases} 题调用（无逐题响应摘要；p50=${p50Str}，p95=${p95Str}）。`;
+          const diffRowLabel = isMock ? "模拟减离线通过率差值与失败归因" : "线上通过率差值与失败归因";
+          const diffRowDesc = isMock
+            ? `模拟调用减离线主端点差值；模拟失败明细：${failDesc}。`
+            : `线上减离线主端点差值；失败明细：${failDesc}。`;
+
+          const statRows = [
+            ["离线确定性回归（offline）", `${off.passed} / ${off.total_cases} (${fmtPct(off.primary_endpoint_pass_rate, 2)})`, `确定性规则模板与只读工具全覆盖基线，敏感属性泄漏 ${fmtPct(off.sensitive_leak_rate, 1)}、数值核验 ${off.numeric_passed}/${off.numeric_total}。`],
+            [onlineRowLabel, `${on.passed} / ${on.total_cases} (${fmtPct(on.primary_endpoint_pass_rate, 2)})`, onlineRowDesc],
+            ["配对覆盖率（coverage_pairs）", `${ae.coverage_pairs} / 80`, "4 类 × 20 题全部完成逐题配对（complete_80_pairs = true），满足假设检验与 Bootstrap 门禁。"],
+            ["精确双侧 McNemar 检验（p_value）", fmtDec(ps.mcnemar_p_value, 6), `双通 both_pass=${mcn.both_pass ?? "—"}，仅离线通 b=${mcn.b_offline_only ?? "—"}，仅在线通 c=${mcn.c_online_only ?? "—"}，双败 both_fail=${mcn.both_fail ?? "—"}。`],
+            ["10,000 次分层配对 Bootstrap 95% CI", ciStr, "按四类题型每层有放回抽样 20 对（seed=2026），评估配对通过率差值的 95% 百分位置信区间。"],
+            [diffRowLabel, diffPct, diffRowDesc]
+          ];
+          document.querySelector("#tblPairedStats tbody").innerHTML = statRows.map(([k, v, desc]) => `
+            <tr>
+              <td style="font-weight: 600; color: var(--navy-header);">${esc(k)}</td>
+              <td class="mono" style="font-weight: 700; color: var(--navy-deep);">${esc(v)}</td>
+              <td>${esc(desc)}</td>
+            </tr>
+          `).join("");
+          return;
+        }
 
         document.getElementById("evalModeBadges").innerHTML = `
           <span class="tag tag-royal">eval_version: ${esc(ae.eval_version)}</span>
@@ -2715,12 +3014,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
         `).join("");
 
-        const catLabels = {
-          standard_reject: "标准拒贷 (20题)",
-          boundary_limit: "边界额度 (20题)",
-          sensitive_block: "敏感拦截 (20题)",
-          unauthorized_or_missing: "越权/缺失 (20题)"
-        };
         const catEntries = Object.entries(ae.offline_by_category).reverse();
         const catColors = [COLORS.plum, COLORS.crimson, COLORS.amber, COLORS.royal];
 

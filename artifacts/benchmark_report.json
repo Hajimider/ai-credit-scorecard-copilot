@@ -12,6 +12,12 @@
   "error_rate": 0.0,
   "p95_target_ms": 100.0,
   "p95_passed": true,
+  "backend": {
+    "transport": "httpx.ASGITransport (in-process)",
+    "audit_store": "SqliteAuditStore (:memory:)",
+    "is_postgres_benchmark": false,
+    "scope_note": "本机进程内 ASGI + 内存 SQLite 审计库 10 并发压测（非 PostgreSQL 18 网络/磁盘 SLA）"
+  },
   "hardware": {
     "platform": "Windows-10-10.0.26300-SP0",
     "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",

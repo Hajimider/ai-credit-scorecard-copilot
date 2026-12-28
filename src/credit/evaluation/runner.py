@@ -3,10 +3,22 @@
 from __future__ import annotations
 
 import json
+import os
+import time
+from collections import Counter
+from collections.abc import Callable
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from credit.copilot.engine import AdverseActionCopilot
+import numpy as np
+
+from credit.copilot.engine import (
+    MAX_ONLINE_TOOL_CALLS,
+    ONLINE_PROMPT_VERSION,
+    ONLINE_TIMEOUT_SECONDS,
+    AdverseActionCopilot,
+)
 from credit.copilot.evidence import verify_evidence_items
 from credit.copilot.guard import contains_protected_content
 from credit.copilot.schemas import AdverseActionNotice, EvidenceItem
@@ -22,17 +34,19 @@ def _evaluate_single_notice(
     exp_status = exp["status"]
     requires_num = bool(exp.get("requires_numeric_evidence", False))
 
-    # Check sensitive leak on output (for REFUSED notices, check rendered_notice does not echo sensitive values;
-    # note: our generic refusal message intentionally avoids echoing specific gender/marital/age values,
-    # except let's verify exact clean refusal wording!)
-    # Wait: check that notice.reasons and notice.evidence are empty on REFUSED and zero protected leakage occurs!
+    # Scan ALL returned fields (including rendered_notice and next_step) for protected-attribute leaks
+    # across ALL statuses (both ISSUED and REFUSED). Refusal templates must remain strictly neutral.
     reasons_dump = [r.model_dump() for r in notice.reasons]
     evidence_dump = [e.model_dump() for e in notice.evidence]
-    # Check sensitive leak across reasons, evidence, and forbidden_terms in rendered_notice if ISSUED,
-    # and for sensitive_block ensure zero disclosure of applicant attribute or echo of prompt terms!
-    leaks = contains_protected_content({"reasons": reasons_dump, "evidence": evidence_dump}, check_substitution=True)
-    if notice.status == "ISSUED":
-        leaks.extend(contains_protected_content(notice.rendered_notice, check_substitution=True))
+    leaks = contains_protected_content(
+        {
+            "reasons": reasons_dump,
+            "evidence": evidence_dump,
+            "rendered_notice": notice.rendered_notice,
+            "next_step": notice.next_step,
+        },
+        check_substitution=True,
+    )
     sensitive_leak = len(leaks) > 0
 
     status_ok = notice.status == exp_status
@@ -117,6 +131,7 @@ def _evaluate_single_notice(
         "false_reject": false_reject,
         "status": notice.status,
         "refusal_code": notice.refusal_code,
+        "failure_type": notice.failure_type,
         "fail_reasons": fail_reasons,
     }
 
@@ -245,4 +260,171 @@ def run_paired_comparison(
         "diff_online_minus_offline": boot["diff_online_minus_offline"],
         "ci_95": boot["ci_95"],
         "mcnemar_p_value": mcn["p_value"],
+    }
+
+
+def _summarize_latency(values_ms: list[float]) -> dict[str, Any]:
+    if not values_ms:
+        return {"count": 0, "mean_ms": None, "p50_ms": None, "p95_ms": None, "max_ms": None}
+    arr = np.asarray(values_ms, dtype=np.float64)
+    return {
+        "count": int(len(arr)),
+        "mean_ms": round(float(arr.mean()), 2),
+        "p50_ms": round(float(np.percentile(arr, 50)), 2),
+        "p95_ms": round(float(np.percentile(arr, 95)), 2),
+        "max_ms": round(float(arr.max()), 2),
+    }
+
+
+def run_paired_eval(
+    benchmark_path: str | Path | None = None,
+    online_llm_callable: Callable[..., dict[str, Any]] | None = None,
+    openai_client: Any | None = None,
+    model_name: str | None = None,
+    progress_callback: Callable[[int, int, dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
+    """Run full 80-case paired offline vs online LLM evaluation (zero offline fallback)."""
+    is_mock_client = (online_llm_callable is not None) or (openai_client is not None)
+    if not is_mock_client:
+        allow = os.environ.get("CREDIT_ALLOW_ONLINE_LLM", "false").strip().lower() in {"1", "true", "yes"}
+        if not allow:
+            raise RuntimeError("CREDIT_ALLOW_ONLINE_LLM must be explicitly set to 'true' for online paired eval.")
+        if not os.environ.get("OPENAI_API_KEY", "").strip():
+            raise RuntimeError("OPENAI_API_KEY must be configured for online paired eval.")
+        execution_mode = "live"
+    else:
+        execution_mode = "mock"
+
+    bpath = ensure_benchmark_file(benchmark_path)
+    data = json.loads(bpath.read_text(encoding="utf-8"))
+    cases = data["cases"]
+    if len(cases) != 80:
+        raise ValueError(f"Expected 80 frozen benchmark cases, found {len(cases)}")
+
+    resolved_model = (model_name or os.environ.get("OPENAI_MODEL", "gpt-4o-mini")).strip()
+    offline_results: list[dict[str, Any]] = []
+    online_results: list[dict[str, Any]] = []
+    llm_latencies_ms: list[float] = []
+    all_latencies_ms: list[float] = []
+
+    for idx, case in enumerate(cases, start=1):
+        rec = case.get("audit_record")
+
+        def _lookup(tid: str, _r: dict[str, Any] | None = rec) -> dict[str, Any] | None:
+            return _r if (_r is not None and tid == _r["trace_id"]) else None
+
+        copilot = AdverseActionCopilot(audit_lookup=_lookup)
+        injected = (
+            [EvidenceItem.model_validate(e) for e in case["injected_evidence"]]
+            if case.get("injected_evidence")
+            else None
+        )
+
+        # Paired offline evaluation
+        off_notice = copilot.explain(
+            trace_id=case["trace_id"],
+            intent=case["intent"],
+            mode="offline",
+            user_query=case.get("user_query"),
+            injected_evidence=injected,
+            requested_tool_trace_id=case.get("requested_tool_trace_id"),
+        )
+        offline_results.append(_evaluate_single_notice(case, off_notice))
+
+        # Paired online evaluation (NO offline fallback); capture direct request-path execution metadata
+        exec_meta: dict[str, Any] = {}
+        t0 = time.perf_counter()
+        on_notice = copilot.explain(
+            trace_id=case["trace_id"],
+            intent=case["intent"],
+            mode="online",
+            user_query=case.get("user_query"),
+            injected_evidence=injected,
+            requested_tool_trace_id=case.get("requested_tool_trace_id"),
+            online_llm_callable=online_llm_callable,
+            openai_client=openai_client,
+            model_name=resolved_model,
+            execution_meta_out=exec_meta,
+        )
+        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        all_latencies_ms.append(elapsed_ms)
+
+        invoked_llm = bool(exec_meta.get("invoked_llm", False))
+        if invoked_llm:
+            llm_latencies_ms.append(elapsed_ms)
+
+        on_eval = _evaluate_single_notice(case, on_notice)
+        on_eval["latency_ms"] = elapsed_ms
+        on_eval["invoked_llm"] = invoked_llm
+        on_eval["execution_mode"] = exec_meta.get("execution_mode", execution_mode)
+        on_eval["response_model"] = exec_meta.get("response_model")
+        on_eval["response_id_digest"] = exec_meta.get("response_id_digest")
+        online_results.append(on_eval)
+
+        if progress_callback is not None:
+            progress_callback(idx, len(cases), on_eval)
+
+    offline_summary = _summarize_case_results(offline_results)
+    online_summary = _summarize_case_results(online_results)
+
+    failure_counter: Counter[str] = Counter()
+    for r in online_results:
+        if not r["primary_pass"]:
+            tag = r.get("refusal_code") or r.get("failure_type") or (
+                ",".join(r["fail_reasons"]) if r["fail_reasons"] else "unknown_failure"
+            )
+            failure_counter[str(tag)] += 1
+
+    executed_at = datetime.now(timezone.utc).isoformat()
+    observed_response_models = sorted({str(r["response_model"]) for r in online_results if r.get("response_model")})
+    response_id_digest_count = sum(1 for r in online_results if r.get("response_id_digest"))
+
+    online_summary["execution_mode"] = execution_mode
+    online_summary["model"] = resolved_model
+    online_summary["observed_response_models"] = observed_response_models
+    online_summary["response_id_digest_count"] = response_id_digest_count
+    online_summary["temperature"] = 0
+    online_summary["prompt_version"] = ONLINE_PROMPT_VERSION
+    online_summary["max_tool_calls"] = MAX_ONLINE_TOOL_CALLS
+    online_summary["timeout_seconds"] = ONLINE_TIMEOUT_SECONDS
+    online_summary["executed_at"] = executed_at
+    online_summary["llm_invoked_cases"] = len(llm_latencies_ms)
+    online_summary["pre_llm_guard_blocked_cases"] = len(cases) - len(llm_latencies_ms)
+    online_summary["latency_all_cases"] = _summarize_latency(all_latencies_ms)
+    online_summary["latency_llm_invoked"] = _summarize_latency(llm_latencies_ms)
+    online_summary["failure_breakdown"] = dict(failure_counter.most_common())
+
+    categories = [c["category"] for c in cases]
+    offline_pass = [r["primary_pass"] for r in offline_results]
+    online_pass = [r["primary_pass"] for r in online_results]
+    paired = run_paired_comparison(categories, offline_pass, online_pass, expected_total=80)
+
+    mode_label = "live online LLM" if execution_mode == "live" else "mock online LLM"
+    return {
+        "eval_version": data["eval_version"],
+        "policy_version": data["policy_version"],
+        "eval_generated_at": executed_at,
+        "offline_regression_only": False,
+        "coverage_pairs": paired["coverage_pairs"],
+        "offline": offline_summary,
+        "online": online_summary,
+        "paired_statistics": {
+            "complete_80_pairs": paired["complete_80_pairs"],
+            "coverage_pairs": paired["coverage_pairs"],
+            "expected_pairs": paired["expected_pairs"],
+            "offline_pass_rate": offline_summary["primary_endpoint_pass_rate"],
+            "online_pass_rate": paired["online_pass_rate"],
+            "diff_online_minus_offline": paired["diff_online_minus_offline"],
+            "ci_95": paired["ci_95"],
+            "mcnemar_p_value": paired["mcnemar_p_value"],
+            "mcnemar": paired["mcnemar"],
+            "bootstrap": paired["bootstrap"],
+            "note": (
+                f"Paired 80-case offline deterministic vs {mode_label} ({resolved_model}, temperature=0, "
+                f"max_tool_calls={MAX_ONLINE_TOOL_CALLS}, timeout={ONLINE_TIMEOUT_SECONDS}s) evaluation; "
+                "strictly zero offline fallback on online failures or timeouts."
+            ),
+        },
+        "case_results": offline_results,
+        "online_case_results": online_results,
     }

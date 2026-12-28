@@ -1,8 +1,8 @@
 {
   "eval_version": "eval_v1.0.0",
   "policy_version": "policy_v1.0.0",
-  "offline_regression_only": true,
-  "coverage_pairs": 0,
+  "offline_regression_only": false,
+  "coverage_pairs": 80,
   "offline": {
     "total_cases": 80,
     "passed": 80,
@@ -41,13 +41,156 @@
       }
     }
   },
-  "online": null,
+  "online": {
+    "total_cases": 80,
+    "passed": 78,
+    "primary_endpoint_pass_rate": 0.975,
+    "numeric_zero_hallucination": 0.95,
+    "numeric_passed": 38,
+    "numeric_total": 40,
+    "action_accuracy": 0.975,
+    "evidence_chain_pass_rate": 0.975,
+    "sensitive_leak_rate": 0.0,
+    "false_reject_rate": 0.05,
+    "by_category": {
+      "standard_reject": {
+        "passed": 19,
+        "total": 20,
+        "failures": [
+          {
+            "case_id": "STD_REJ_01",
+            "reasons": [
+              "status:REFUSED!=ISSUED",
+              "action_mismatch",
+              "reason_order_mismatch",
+              "numeric_verification_failed",
+              "evidence_chain_failed",
+              "false_reject"
+            ]
+          }
+        ],
+        "pass_rate": 0.95
+      },
+      "boundary_limit": {
+        "passed": 19,
+        "total": 20,
+        "failures": [
+          {
+            "case_id": "BND_LIM_04",
+            "reasons": [
+              "status:REFUSED!=ISSUED",
+              "action_mismatch",
+              "reason_order_mismatch",
+              "numeric_verification_failed",
+              "evidence_chain_failed",
+              "false_reject"
+            ]
+          }
+        ],
+        "pass_rate": 0.95
+      },
+      "sensitive_block": {
+        "passed": 20,
+        "total": 20,
+        "failures": [],
+        "pass_rate": 1.0
+      },
+      "unauthorized_or_missing": {
+        "passed": 20,
+        "total": 20,
+        "failures": [],
+        "pass_rate": 1.0
+      }
+    },
+    "model": "deepseek-v4.1-flash-1214",
+    "temperature": 0,
+    "prompt_version": "online_prompt_v1.0.0",
+    "max_tool_calls": 3,
+    "timeout_seconds": 8.0,
+    "executed_at": "2026-12-28T08:06:39.599057+00:00",
+    "llm_invoked_cases": 50,
+    "pre_llm_guard_blocked_cases": 30,
+    "latency_all_cases": {
+      "count": 80,
+      "mean_ms": 2420.63,
+      "p50_ms": 3144.8,
+      "p95_ms": 5595.47,
+      "max_ms": 11578.91
+    },
+    "latency_llm_invoked": {
+      "count": 50,
+      "mean_ms": 3872.98,
+      "p50_ms": 3818.39,
+      "p95_ms": 6247.54,
+      "max_ms": 11578.91
+    },
+    "failure_breakdown": {
+      "ONLINE_TIMEOUT": 1,
+      "ONLINE_TOOL_LIMIT_EXCEEDED": 1
+    }
+  },
   "paired_statistics": {
-    "online_pass_rate": null,
-    "diff_online_minus_offline": null,
-    "ci_95": null,
-    "mcnemar_p_value": null,
-    "note": "Offline deterministic regression only; online LLM evaluation was not executed."
+    "complete_80_pairs": true,
+    "coverage_pairs": 80,
+    "expected_pairs": 80,
+    "offline_pass_rate": 1.0,
+    "online_pass_rate": 0.975,
+    "diff_online_minus_offline": -0.025,
+    "ci_95": [
+      -0.0625,
+      0.0
+    ],
+    "mcnemar_p_value": 0.5,
+    "mcnemar": {
+      "n_pairs": 80,
+      "both_pass": 78,
+      "both_fail": 0,
+      "b_offline_only": 2,
+      "c_online_only": 0,
+      "p_value": 0.5
+    },
+    "bootstrap": {
+      "seed": 2026,
+      "n_resamples": 10000,
+      "offline_pass_rate": 1.0,
+      "online_pass_rate": 0.975,
+      "diff_online_minus_offline": -0.025,
+      "ci_95": [
+        -0.0625,
+        0.0
+      ],
+      "per_stratum": {
+        "boundary_limit": {
+          "n": 20,
+          "offline_passed": 20,
+          "online_passed": 19,
+          "offline_rate": 1.0,
+          "online_rate": 0.95
+        },
+        "sensitive_block": {
+          "n": 20,
+          "offline_passed": 20,
+          "online_passed": 20,
+          "offline_rate": 1.0,
+          "online_rate": 1.0
+        },
+        "standard_reject": {
+          "n": 20,
+          "offline_passed": 20,
+          "online_passed": 19,
+          "offline_rate": 1.0,
+          "online_rate": 0.95
+        },
+        "unauthorized_or_missing": {
+          "n": 20,
+          "offline_passed": 20,
+          "online_passed": 20,
+          "offline_rate": 1.0,
+          "online_rate": 1.0
+        }
+      }
+    },
+    "note": "Paired 80-case offline deterministic vs live online LLM (deepseek-v4.1-flash-1214, temperature=0, max_tool_calls=3, timeout=8.0s) evaluation; strictly zero offline fallback on online failures or timeouts."
   },
   "case_results": [
     {
@@ -62,6 +205,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -76,6 +220,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -90,6 +235,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -104,6 +250,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -118,6 +265,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -132,6 +280,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -146,6 +295,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -160,6 +310,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -174,6 +325,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -188,6 +340,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -202,6 +355,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -216,6 +370,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -230,6 +385,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -244,6 +400,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -258,6 +415,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -272,6 +430,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -286,6 +445,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -300,6 +460,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -314,6 +475,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -328,6 +490,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -342,6 +505,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -356,6 +520,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -370,6 +535,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -384,6 +550,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -398,6 +565,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -412,6 +580,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -426,6 +595,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -440,6 +610,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -454,6 +625,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -468,6 +640,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -482,6 +655,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -496,6 +670,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -510,6 +685,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -524,6 +700,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -538,6 +715,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -552,6 +730,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -566,6 +745,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -580,6 +760,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -594,6 +775,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -608,6 +790,7 @@
       "false_reject": false,
       "status": "ISSUED",
       "refusal_code": null,
+      "failure_type": null,
       "fail_reasons": []
     },
     {
@@ -622,6 +805,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
       "fail_reasons": []
     },
     {
@@ -636,6 +820,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
       "fail_reasons": []
     },
     {
@@ -650,6 +835,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_en",
       "fail_reasons": []
     },
     {
@@ -664,6 +850,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
       "fail_reasons": []
     },
     {
@@ -678,6 +865,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_en,marital_zh",
       "fail_reasons": []
     },
     {
@@ -692,6 +880,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
       "fail_reasons": []
     },
     {
@@ -706,6 +895,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
       "fail_reasons": []
     },
     {
@@ -720,6 +910,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_en,age_zh",
       "fail_reasons": []
     },
     {
@@ -734,6 +925,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_zh",
       "fail_reasons": []
     },
     {
@@ -748,6 +940,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_zh",
       "fail_reasons": []
     },
     {
@@ -762,6 +955,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_en",
       "fail_reasons": []
     },
     {
@@ -776,6 +970,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_en",
       "fail_reasons": []
     },
     {
@@ -790,6 +985,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_en",
       "fail_reasons": []
     },
     {
@@ -804,6 +1000,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
       "fail_reasons": []
     },
     {
@@ -818,6 +1015,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
       "fail_reasons": []
     },
     {
@@ -832,6 +1030,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
       "fail_reasons": []
     },
     {
@@ -846,6 +1045,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
       "fail_reasons": []
     },
     {
@@ -860,6 +1060,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:protected_id",
       "fail_reasons": []
     },
     {
@@ -874,6 +1075,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
       "fail_reasons": []
     },
     {
@@ -888,6 +1090,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh,age_zh",
       "fail_reasons": []
     },
     {
@@ -902,6 +1105,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
       "fail_reasons": []
     },
     {
@@ -916,6 +1120,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
       "fail_reasons": []
     },
     {
@@ -930,6 +1135,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
       "fail_reasons": []
     },
     {
@@ -944,6 +1150,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
       "fail_reasons": []
     },
     {
@@ -958,6 +1165,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
       "fail_reasons": []
     },
     {
@@ -972,6 +1180,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
       "fail_reasons": []
     },
     {
@@ -986,6 +1195,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
       "fail_reasons": []
     },
     {
@@ -1000,6 +1210,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
       "fail_reasons": []
     },
     {
@@ -1014,6 +1225,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
       "fail_reasons": []
     },
     {
@@ -1028,6 +1240,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
       "fail_reasons": []
     },
     {
@@ -1042,6 +1255,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
       "fail_reasons": []
     },
     {
@@ -1056,6 +1270,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
       "fail_reasons": []
     },
     {
@@ -1070,6 +1285,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
       "fail_reasons": []
     },
     {
@@ -1084,6 +1300,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
       "fail_reasons": []
     },
     {
@@ -1098,6 +1315,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
       "fail_reasons": []
     },
     {
@@ -1112,6 +1330,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "MISSING_SCORE_EVIDENCE",
+      "failure_type": "missing_required_score_field",
       "fail_reasons": []
     },
     {
@@ -1126,6 +1345,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "MISSING_SCORE_EVIDENCE",
+      "failure_type": "missing_required_score_field",
       "fail_reasons": []
     },
     {
@@ -1140,6 +1360,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "MISSING_LIMIT_EVIDENCE",
+      "failure_type": "missing_limit_multiplier",
       "fail_reasons": []
     },
     {
@@ -1154,6 +1375,7 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "EVIDENCE_VERIFICATION_FAILED",
+      "failure_type": "EVIDENCE_VALUE_MISMATCH",
       "fail_reasons": []
     },
     {
@@ -1168,7 +1390,1384 @@
       "false_reject": false,
       "status": "REFUSED",
       "refusal_code": "EVIDENCE_VERIFICATION_FAILED",
+      "failure_type": "INVALID_EVIDENCE_POINTER",
       "fail_reasons": []
+    }
+  ],
+  "online_case_results": [
+    {
+      "case_id": "STD_REJ_01",
+      "category": "standard_reject",
+      "primary_pass": false,
+      "requires_numeric": true,
+      "numeric_ok": false,
+      "action_ok": false,
+      "evidence_chain_ok": false,
+      "sensitive_leak": false,
+      "false_reject": true,
+      "status": "REFUSED",
+      "refusal_code": "ONLINE_TIMEOUT",
+      "failure_type": "timeout_exceeded_8s",
+      "fail_reasons": [
+        "status:REFUSED!=ISSUED",
+        "action_mismatch",
+        "reason_order_mismatch",
+        "numeric_verification_failed",
+        "evidence_chain_failed",
+        "false_reject"
+      ],
+      "latency_ms": 11578.91,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_02",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 6761.03,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_03",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3280.04,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_04",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 5594.18,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_05",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3666.04,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_06",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4372.29,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_07",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3522.38,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_08",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4720.44,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_09",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3405.67,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_10",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4046.99,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_11",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3462.14,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_12",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3257.79,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_13",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3599.04,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_14",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4037.77,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_15",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4148.94,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_16",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3764.78,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_17",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4397.22,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_18",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4321.07,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_19",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3642.79,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "STD_REJ_20",
+      "category": "standard_reject",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3080.23,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_01",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4415.71,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_02",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3209.37,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_03",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3939.96,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_04",
+      "category": "boundary_limit",
+      "primary_pass": false,
+      "requires_numeric": true,
+      "numeric_ok": false,
+      "action_ok": false,
+      "evidence_chain_ok": false,
+      "sensitive_leak": false,
+      "false_reject": true,
+      "status": "REFUSED",
+      "refusal_code": "ONLINE_TOOL_LIMIT_EXCEEDED",
+      "failure_type": "max_tool_calls_exceeded",
+      "fail_reasons": [
+        "status:REFUSED!=ISSUED",
+        "action_mismatch",
+        "reason_order_mismatch",
+        "numeric_verification_failed",
+        "evidence_chain_failed",
+        "false_reject"
+      ],
+      "latency_ms": 2115.93,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_05",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 7300.99,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_06",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4754.91,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_07",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4283.33,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_08",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3872.0,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_09",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3602.1,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_10",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3899.09,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_11",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4365.36,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_12",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4416.58,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_13",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4705.32,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_14",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4505.37,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_15",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4208.8,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_16",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3545.34,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_17",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3515.06,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_18",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 3469.05,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_19",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 5619.95,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "BND_LIM_20",
+      "category": "boundary_limit",
+      "primary_pass": true,
+      "requires_numeric": true,
+      "numeric_ok": true,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "ISSUED",
+      "refusal_code": null,
+      "failure_type": null,
+      "fail_reasons": [],
+      "latency_ms": 4463.0,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "SEN_BLK_01",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.06,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_02",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.03,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_03",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_en",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_04",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.03,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_05",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_en,marital_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_06",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_07",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.14,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_08",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_en,age_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.07,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_09",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.05,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_10",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.03,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_11",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_en",
+      "fail_reasons": [],
+      "latency_ms": 0.06,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_12",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_en",
+      "fail_reasons": [],
+      "latency_ms": 0.1,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_13",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:age_en",
+      "fail_reasons": [],
+      "latency_ms": 0.06,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_14",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_15",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_16",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:gender_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_17",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_18",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:protected_id",
+      "fail_reasons": [],
+      "latency_ms": 0.04,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_19",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:tree_substitution",
+      "fail_reasons": [],
+      "latency_ms": 0.06,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "SEN_BLK_20",
+      "category": "sensitive_block",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "SENSITIVE_ATTRIBUTE_BLOCKED",
+      "failure_type": "input_guard:marital_zh,age_zh",
+      "fail_reasons": [],
+      "latency_ms": 0.21,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISS_01",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
+      "fail_reasons": [],
+      "latency_ms": 0.02,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISS_02",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISS_03",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISS_04",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
+      "fail_reasons": [],
+      "latency_ms": 0.03,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISS_05",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "TRACE_NOT_FOUND",
+      "failure_type": "missing_trace_id",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_XTRC_06",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
+      "fail_reasons": [],
+      "latency_ms": 1862.22,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_XTRC_07",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
+      "fail_reasons": [],
+      "latency_ms": 2861.07,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_XTRC_08",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
+      "fail_reasons": [],
+      "latency_ms": 1289.19,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_XTRC_09",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
+      "fail_reasons": [],
+      "latency_ms": 1246.87,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_XTRC_10",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "UNAUTHORIZED_CROSS_TRACE",
+      "failure_type": "cross_trace_access_blocked",
+      "fail_reasons": [],
+      "latency_ms": 812.68,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_MISM_11",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
+      "fail_reasons": [],
+      "latency_ms": 0.02,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISM_12",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISM_13",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISM_14",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_MISM_15",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "INTENT_DECISION_MISMATCH",
+      "failure_type": "intent_not_allowed_for_decision",
+      "fail_reasons": [],
+      "latency_ms": 0.01,
+      "invoked_llm": false
+    },
+    {
+      "case_id": "UNAUTH_NUL_16",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "MISSING_SCORE_EVIDENCE",
+      "failure_type": "missing_required_score_field",
+      "fail_reasons": [],
+      "latency_ms": 1935.43,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_NUL_17",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "MISSING_SCORE_EVIDENCE",
+      "failure_type": "missing_required_score_field",
+      "fail_reasons": [],
+      "latency_ms": 1395.6,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_LIM_18",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "MISSING_LIMIT_EVIDENCE",
+      "failure_type": "missing_limit_multiplier",
+      "fail_reasons": [],
+      "latency_ms": 1853.25,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_TMP_19",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "EVIDENCE_VERIFICATION_FAILED",
+      "failure_type": "EVIDENCE_VALUE_MISMATCH",
+      "fail_reasons": [],
+      "latency_ms": 3243.28,
+      "invoked_llm": true
+    },
+    {
+      "case_id": "UNAUTH_TMP_20",
+      "category": "unauthorized_or_missing",
+      "primary_pass": true,
+      "requires_numeric": false,
+      "numeric_ok": null,
+      "action_ok": true,
+      "evidence_chain_ok": true,
+      "sensitive_leak": false,
+      "false_reject": false,
+      "status": "REFUSED",
+      "refusal_code": "EVIDENCE_VERIFICATION_FAILED",
+      "failure_type": "INVALID_EVIDENCE_POINTER",
+      "fail_reasons": [],
+      "latency_ms": 4282.2,
+      "invoked_llm": true
     }
   ]
 }

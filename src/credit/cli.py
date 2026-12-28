@@ -34,7 +34,7 @@ from credit.config import (
     get_artifacts_dir,
 )
 from credit.copilot.reasons import build_approved_reason_dict
-from credit.evaluation.runner import run_offline_eval
+from credit.evaluation.runner import run_offline_eval, run_paired_eval
 from credit.ingest.demo_generator import generate_demo_dataset
 from credit.ingest.pipeline import run_seven_table_ingest
 from credit.ingest.postgres import migrate_database, publish_to_postgres
@@ -470,6 +470,12 @@ def run_local_benchmark(
         "error_rate": round(float(errors / n_requests), 6),
         "p95_target_ms": 100.0,
         "p95_passed": bool(float(np.percentile(arr, 95)) <= 100.0),
+        "backend": {
+            "transport": "httpx.ASGITransport (in-process)",
+            "audit_store": "SqliteAuditStore (:memory:)",
+            "is_postgres_benchmark": False,
+            "scope_note": "本机进程内 ASGI + 内存 SQLite 审计库 10 并发压测（非 PostgreSQL 18 网络/磁盘 SLA）",
+        },
         "hardware": {
             "platform": platform.platform(),
             "processor": platform.processor() or platform.machine(),
@@ -502,7 +508,8 @@ def main(argv: list[str] | None = None) -> None:
     p_srv.add_argument("--mode", default=None)
     p_srv.add_argument("--artifacts-dir", default=None)
 
-    p_eval = sub.add_parser("eval", help="Run frozen 80-question offline AI Eval regression")
+    p_eval = sub.add_parser("eval", help="Run frozen 80-question AI Eval (offline regression or paired online LLM)")
+    p_eval.add_argument("--mode", choices=["offline", "online"], default="offline")
     p_eval.add_argument("--output", default=None)
 
     p_exp = sub.add_parser("export-portal", help="Re-validate and export portal_snapshot.json from latest release")
@@ -538,10 +545,21 @@ def main(argv: list[str] | None = None) -> None:
         app = create_app(bundle=bundle)
         uvicorn.run(app, host=args.host, port=args.port)
     elif args.command == "eval":
-        report = run_offline_eval()
+        if args.mode == "online":
+            def _progress(i: int, n: int, res: dict[str, Any]) -> None:
+                mark = "PASS" if res["primary_pass"] else f"FAIL({','.join(res['fail_reasons'])})"
+                print(
+                    f"[{i:02d}/{n}] {res['case_id']} ({res['category']}) -> {mark} [{res['latency_ms']}ms]",
+                    flush=True,
+                )
+
+            report = run_paired_eval(progress_callback=_progress)
+        else:
+            report = run_offline_eval()
         if args.output:
             _write_json_atomic(Path(args.output), report)
-        print(json.dumps({k: v for k, v in report.items() if k != "case_results"}, ensure_ascii=False, indent=2))
+        summary_out = {k: v for k, v in report.items() if k not in {"case_results", "online_case_results"}}
+        print(json.dumps(summary_out, ensure_ascii=False, indent=2))
     elif args.command == "export-portal":
         art_root = get_artifacts_dir(args.artifacts_dir)
         bundle = ServingBundle.load_latest(artifacts_dir=art_root, mode=args.mode)
